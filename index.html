@@ -28,7 +28,11 @@ h1 em{color:var(--rose)}
 .go{margin-top:18px;font-size:13px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--muted)}
 .wide{grid-column:1/-1}.wide .thumb{aspect-ratio:16/6}
-@media (max-width:720px){.grid{grid-template-columns:1fr}.wide .thumb{aspect-ratio:16/10}}
+.tabs{display:flex;gap:10px;margin:-24px 0 48px;flex-wrap:wrap}.tabs a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.16em}
+.tier{padding-bottom:70px}.th{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid var(--line);padding:22px 0 26px}.th span{font-size:13px;letter-spacing:.18em;color:var(--rose)}.th p{color:var(--muted);font-size:14px;max-width:520px}
+.grid{padding-bottom:0}.four{grid-template-columns:repeat(4,1fr)}.four .card h2{font-size:22px}.four .body{padding:18px 18px 20px}.four .card p{font-size:13px}
+@media (max-width:980px){.four{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.grid,.four{grid-template-columns:1fr}.th{flex-direction:column;gap:8px}.wide .thumb{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
@@ -36,18 +40,34 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color
 <main class="wrap">
   <h1>Your shop,<br><em>in motion.</em></h1>
   <p class="lead">입술문신, 피부관리, 네일, 속눈썹. 1인 뷰티샵을 위한 스토리형 모션 홈페이지입니다. 스크롤하면 시술 과정이 이야기처럼 펼쳐지고, 손님은 예약 전에 궁금한 것을 화면에서 먼저 확인합니다.</p>
+  <nav class="tabs"><a href="#standard">STANDARD</a><a href="#deluxe">DELUXE</a><a href="#premium">PREMIUM</a></nav>
+  <section class="tier" id="standard"><div class="th"><span>STANDARD · 원페이지 모션 랜딩</span><p>첫 화면에서 바로 해 보는 인터랙션 하나와 메뉴, 가격, 오시는 길, 예약 버튼을 담은 한 페이지.</p></div>
+  <div class="grid four">
+    <a class="card" href="lip-lite/"><div class="thumb" style="background-image:url(lip-lite/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">입술문신</span><h2>roa — Try your colour</h2><p>색을 누르면 입술에 바로 입혀져요.</p><div class="go">바로 보기 →</div></div></a>
+    <a class="card" href="skin-lite/"><div class="thumb" style="background-image:url(skin-lite/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">피부관리</span><h2>gyeol — Your skin</h2><p>피부 고민을 고르면 맞는 관리가 나와요.</p><div class="go">바로 보기 →</div></div></a>
+    <a class="card" href="nail-lite/"><div class="thumb" style="background-image:url(nail-lite/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">네일</span><h2>nua — Quote</h2><p>색과 옵션을 고르면 예상 금액이 보여요.</p><div class="go">바로 보기 →</div></div></a>
+    <a class="card" href="lash-lite/"><div class="thumb" style="background-image:url(lash-lite/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">속눈썹</span><h2>dear — Your curl</h2><p>컬과 길이를 고르면 미리 보여 줘요.</p><div class="go">바로 보기 →</div></div></a>
+  </div></section>
+  <section class="tier" id="deluxe"><div class="th"><span>DELUXE · 스토리형 모션 홈페이지</span><p>스크롤하면 시술 과정이 다섯 장면의 이야기로 펼쳐지고, 마지막에 손님이 직접 골라 보는 화면으로 끝나요.</p></div>
   <div class="grid">
     <a class="card" href="lip/"><div class="thumb" style="background-image:url(lip/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 입술문신</span><h2>roa — Lip Atelier</h2><p>색소 한 방울이 입술에 번지고, D·0부터 D·30까지 회복 과정을 거쳐 내 색을 직접 입혀 보는 스토리형 페이지.</p><div class="go">스크롤해서 보기 →</div></div></a>
+      <div class="body"><span class="tag">STORY · 입술문신</span><h2>roa — Lip Atelier</h2><p>색소 한 방울이 번지고 D·0부터 D·30까지 회복 과정을 지나 내 색을 입혀 봐요.</p><div class="go">스크롤해서 보기 →</div></div></a>
     <a class="card" href="skin/"><div class="thumb" style="background-image:url(skin/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 피부관리</span><h2>gyeol — Skin Studio</h2><p>건조한 피부에 앰플 한 방울이 떨어져 촉촉하게 번지고, 마지막에 내 피부 고민을 골라 맞는 관리를 보는 스토리형 페이지.</p><div class="go">스크롤해서 보기 →</div></div></a>
+      <div class="body"><span class="tag">STORY · 피부관리</span><h2>gyeol — Skin Studio</h2><p>건조한 피부에 앰플 한 방울이 떨어져 촉촉하게 번져요.</p><div class="go">스크롤해서 보기 →</div></div></a>
     <a class="card" href="nail/"><div class="thumb" style="background-image:url(nail/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 네일</span><h2>nua — Nail Studio</h2><p>맨 손톱에 젤이 채워지고, 여섯 가지 디자인에 따라 화면 전체 색이 바뀌어요. 색과 옵션을 고르면 예상 금액이 바로 보여요.</p><div class="go">스크롤해서 보기 →</div></div></a>
+      <div class="body"><span class="tag">STORY · 네일</span><h2>nua — Nail Studio</h2><p>맨 손톱에 젤이 채워지고, 디자인마다 화면 전체 색이 바뀌어요.</p><div class="go">스크롤해서 보기 →</div></div></a>
     <a class="card" href="lash/"><div class="thumb" style="background-image:url(lash/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 속눈썹</span><h2>dear — Lash Studio</h2><p>가는 모 한 올에서 J·C·CC·L 컬, 감은 눈에 한 올씩 채워져 눈을 뜨기까지. 컬과 길이를 골라 상담을 신청해요.</p><div class="go">스크롤해서 보기 →</div></div></a>
-    <a class="card wide" href="lip-lite/"><div class="thumb" style="background-image:url(lip-lite/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">LITE · 무료 시안</span><h2>roa — Try your colour</h2><p>첫 화면에서 바로 색을 입혀 보고 상담을 신청하는 한 페이지 버전. 가게 정보만 주시면 무료 시안으로 만들어 드려요.</p><div class="go">바로 보기 →</div></div></a>
-  </div>
+      <div class="body"><span class="tag">STORY · 속눈썹</span><h2>dear — Lash Studio</h2><p>가는 모 한 올에서 감은 눈에 한 올씩 채워져 눈을 뜨기까지.</p><div class="go">스크롤해서 보기 →</div></div></a>
+  </div></section>
+  <section class="tier" id="premium"><div class="th"><span>PREMIUM · 스토리형 프리미엄</span><p>여섯 장면 스토리에 인터랙션 두 가지, 시술별 상세 안내까지. 개인 도메인 연결도 함께해요.</p></div>
+  <div class="grid">
+    <a class="card wide" href="lip-premium/"><div class="thumb" style="background-image:url(lip-premium/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">PREMIUM · 입술문신</span><h2>roa — Lip Atelier, full</h2><p>라인을 먼저 그리는 장면이 더해진 6장면 스토리, 색 입혀 보기와 시술 전후 비교 슬라이더, 시술별 순서와 회복 안내.</p><div class="go">스크롤해서 보기 →</div></div></a>
+  </div></section>
 </main>
 <footer><div class="wrap">모든 매장은 포트폴리오용 가상 매장입니다. 이미지는 AI로 제작했습니다.</div></footer>
 </body>

@@ -107,6 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .lite .rail,.lite .hud,.lite .hint,.lite .bar{display:none}
 @media (max-width:760px){.scene.try>p{display:none}.lite .copy .cta{display:none}.lite .copy{bottom:88px}.lite .scene h2{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+.still,.still *{transition:none!important;animation:none!important}
 .scene h2{font-weight:400}.rec{margin:4px 0 22px;padding:18px 20px;border:1px solid var(--line-l);border-radius:18px;background:color-mix(in srgb,#fff 55%,transparent);backdrop-filter:blur(8px);max-width:400px}
 .rec .eyebrow{color:var(--rose);font-size:10px}.rec h4{font-size:18px;font-weight:600;margin:4px 0 4px}.rec p{font-size:14px!important;margin:0}.rec .meta{display:block;margin-top:8px;font-size:13px;color:var(--ink-l)}
 @media (max-width:760px){.rec{padding:12px 14px;margin-bottom:14px}.rec h4{font-size:16px}.rec p{display:none}}</style>
@@ -151,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 (function(){
 var S=[{"word":"Dry","at":0},{"word":"Drop","at":0.14},{"word":"Layer","at":0.32},{"word":"Glow","at":0.6},{"word":"Yours","at":0.8}];
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var still=/[?&]still/.test(location.search),reduce=still||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)document.body.classList.add('still');
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story'),top=document.getElementById('top');
 var scenes=[].slice.call(document.querySelectorAll('.scene')),rail=[].slice.call(document.querySelectorAll('.rail a')),word=document.getElementById('word');
 var bar=document.getElementById('bar'),hint=document.getElementById('hint'),W=0,H=0,dpr=1;

@@ -107,6 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .lite .rail,.lite .hud,.lite .hint,.lite .bar{display:none}
 @media (max-width:760px){.scene.try>p{display:none}.lite .copy .cta{display:none}.lite .copy{bottom:88px}.lite .scene h2{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+.still,.still *{transition:none!important;animation:none!important}
 .scene h2 em{font-style:normal;color:var(--rose)}.blk-head h3 em,.visit h3 em{font-style:normal}.logo{font-style:normal;letter-spacing:.04em}
 .pick{display:flex;align-items:center;gap:18px;margin:20px 0 6px}
 .pick svg{width:86px;height:86px;flex:none;border:1px solid var(--line-l);border-radius:16px;background:color-mix(in srgb,#fff 50%,transparent)}
@@ -157,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <script>
 (function(){
 var S=[{"word":"Strand","at":0},{"word":"Curl","at":0.15},{"word":"Rest","at":0.33},{"word":"Lash","at":0.47},{"word":"Open","at":0.66},{"word":"Yours","at":0.82}];
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var still=/[?&]still/.test(location.search),reduce=still||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)document.body.classList.add('still');
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story'),top=document.getElementById('top');
 var scenes=[].slice.call(document.querySelectorAll('.scene')),rail=[].slice.call(document.querySelectorAll('.rail a')),word=document.getElementById('word');
 var bar=document.getElementById('bar'),hint=document.getElementById('hint'),W=0,H=0,dpr=1;

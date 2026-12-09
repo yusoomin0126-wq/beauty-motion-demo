@@ -107,6 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .lite .rail,.lite .hud,.lite .hint,.lite .bar{display:none}
 @media (max-width:760px){.scene.try>p{display:none}.lite .copy .cta{display:none}.lite .copy{bottom:88px}.lite .scene h2{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+.still,.still *{transition:none!important;animation:none!important}
 body,.word{transition:background .6s,color .6s}.scene h2{font-weight:400}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 18px}
 .opts button{border:1px dashed var(--line-l);background:transparent;border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer;color:inherit}
@@ -122,7 +123,7 @@ body,.word{transition:background .6s,color .6s}.scene h2{font-weight:400}
   <div class="stage">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="word" id="word">Bare</div>
-    <div class="copy"><div class="scene" data-i="0"><span class="eyebrow">01 · 맨 손톱</span><h2>맨 손톱,<br><em>오늘의 캔버스.</em></h2><p>누아의 모든 디자인은 손톱 모양을 다듬는 데서 시작해요. 길이와 큐티클부터 정리합니다.</p></div><div class="scene" data-i="1"><span class="eyebrow">02 · 젤 한 방울</span><h2>붓 끝에<br><em>한 방울.</em></h2><p>두껍게 한 번 대신 얇게 세 번. 한 겹 바를 때마다 굳혀서 표면을 매끈하게 쌓아요.</p></div><div class="scene" data-i="2"><span class="eyebrow">03 · 채우기</span><h2>끝까지<br><em>빈틈없이.</em></h2><p>큐티클 라인부터 손톱 끝을 감싸는 마감까지. 가장자리를 꼼꼼하게 채워요.</p></div><div class="scene" data-i="3"><span class="eyebrow">04 · 이달의 컬러</span><h2>오늘 기분은<br><em>어떤 색?</em></h2><p>스크롤할 때마다 바뀌는 여섯 가지 디자인. 화면 전체가 그 색으로 물들어요.</p></div><div class="scene try" data-i="4"><span class="eyebrow">05 · 내 손톱</span><h2>골라 보면<br><em>금액이 보여요.</em></h2><p>색과 옵션을 고르면 예상 금액을 바로 알려 드려요. 최종 금액은 손톱 상태를 보고 안내해요.</p><div class="chips"><button data-c="0" class="on"><i style="background:#cca78d"></i>누드 글레이즈</button><button data-c="1"><i style="background:#f3ead9"></i>프렌치 밀크</button><button data-c="2"><i style="background:#9c5a5e"></i>로즈 자석젤</button><button data-c="3"><i style="background:#5a1f2c"></i>버건디 매트</button><button data-c="4"><i style="background:#b9bcc4"></i>크롬 미러</button><button data-c="5"><i style="background:#f3bcc4"></i>진주 그라데이션</button></div>
+    <div class="copy"><div class="scene" data-i="0"><span class="eyebrow">01 · 맨 손톱</span><h2>맨 손톱,<br><em>오늘의 캔버스.</em></h2><p>누아의 모든 디자인은 손톱 모양을 다듬는 데서 시작해요. 길이와 큐티클부터 정리합니다.</p></div><div class="scene" data-i="1"><span class="eyebrow">02 · 젤 한 방울</span><h2>붓 끝에<br><em>한 방울.</em></h2><p>두껍게 한 번 대신 얇게 세 번. 한 겹 바를 때마다 굳혀서 표면을 매끈하게 쌓아요.</p></div><div class="scene" data-i="2"><span class="eyebrow">03 · 채우기</span><h2>끝까지<br><em>빈틈없이.</em></h2><p>큐티클 라인부터 손톱 끝을 감싸는 마감까지. 가장자리를 꼼꼼하게 채워요.</p></div><div class="scene" data-i="3"><span class="eyebrow">04 · 이달의 컬러</span><h2>오늘 기분은<br><em>어떤 색?</em></h2><p>스크롤할 때마다 바뀌는 여섯 가지 디자인. 화면 전체가 그 색으로 물들어요.</p></div><div class="scene try" data-i="4"><span class="eyebrow">05 · 내 손톱</span><h2>골라 보면<br><em>금액이 보여요.</em></h2><p>색과 옵션을 고르면 예상 금액을 바로 알려 드려요. 최종 금액은 손톱 상태를 보고 안내해요.</p><div class="chips"><button data-c="0"><i style="background:#cca78d"></i>누드 글레이즈</button><button data-c="1"><i style="background:#f3ead9"></i>프렌치 밀크</button><button data-c="2"><i style="background:#9c5a5e"></i>로즈 자석젤</button><button data-c="3"><i style="background:#5a1f2c"></i>버건디 매트</button><button data-c="4"><i style="background:#b9bcc4"></i>크롬 미러</button><button data-c="5" class="on"><i style="background:#f3bcc4"></i>진주 그라데이션</button></div>
 <div class="opts"><button data-o="0">+ 파츠·아트</button><button data-o="1">+ 연장 10개</button><button data-o="2">+ 보강</button></div>
 <div class="quote"><span>예상 금액</span><b id="quote">45,000원~</b></div><a class="cta" id="cta" href="#visit">이 디자인으로 상담 <i>→</i></a></div></div>
     <div class="hud" id="hud"><b id="hudB">01/06</b><span id="hudS">누드 글레이즈</span></div>
@@ -156,7 +157,7 @@ body,.word{transition:background .6s,color .6s}.scene h2{font-weight:400}
 <script>
 (function(){
 var S=[{"word":"Bare","at":0},{"word":"Gel","at":0.12},{"word":"Fill","at":0.28},{"word":"Mood","at":0.48},{"word":"Yours","at":0.8}];
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var still=/[?&]still/.test(location.search),reduce=still||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)document.body.classList.add('still');
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story'),top=document.getElementById('top');
 var scenes=[].slice.call(document.querySelectorAll('.scene')),rail=[].slice.call(document.querySelectorAll('.rail a')),word=document.getElementById('word');
 var bar=document.getElementById('bar'),hint=document.getElementById('hint'),W=0,H=0,dpr=1;
@@ -209,9 +210,9 @@ layout:function(){var h,cx,cy;if(mobile()){var bh=Math.max(200,Math.min(H*.44,H-
   var w=h*bare.width/bare.height;T={x:cx-w/2,y:cy-h/2,w:w,h:h};fill=mk(Math.round(w*dpr),Math.round(h*dpr))},
 paint:function(p,dt){
   var mi=p<.5?0:Math.min(5,Math.floor((p-.5)/.05));if(pick>=0&&p>.8)mi=pick;
-  if(mi!==cur){cur=mi;flip=0}
+  if(mi!==cur){cur=mi;flip=still?1:0;if(still)shown=cur}
   if(flip<1){flip=Math.min(1,flip+dt/.45);if(flip>=.5)shown=cur}
-  var want=p<.46?cream:hex(M[p<.8||pick<0?shown:pick].bg),k=1-Math.exp(-dt*5);bgNow=bgNow.map(function(v,i){return v+(want[i]-v)*k});
+  var want=p<.46?cream:hex(M[p<.8||pick<0?shown:pick].bg),k=1-Math.exp(-dt*5);bgNow=bgNow.map(function(v,i){return still?want[i]:v+(want[i]-v)*k});
   var bg=bgNow.map(Math.round);ctx.fillStyle=rgb(bg);ctx.fillRect(0,0,W,H);
   var bob=Math.sin((performance.now()-t0)/900)*6,sx=flip<1?Math.abs(Math.cos(flip*Math.PI)):1,cx=T.x+T.w/2;
   ctx.save();ctx.translate(cx,T.y+bob);ctx.scale(Math.max(.02,sx),1);ctx.translate(-T.w/2,0);
