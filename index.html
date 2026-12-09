@@ -27,18 +27,25 @@ h1 em{color:var(--rose)}
 .card p{color:var(--muted);font-size:14px}
 .go{margin-top:18px;font-size:13px}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--muted)}
-@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.wide{grid-column:1/-1}.wide .thumb{aspect-ratio:16/6}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.wide .thumb{aspect-ratio:16/10}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><span>BEAUTY MOTION</span><span>PORTFOLIO</span></div></header>
 <main class="wrap">
   <h1>Your shop,<br><em>in motion.</em></h1>
-  <p class="lead">1인 뷰티샵을 위한 스토리형 모션 홈페이지입니다. 스크롤하면 시술 과정이 이야기처럼 펼쳐지고, 손님은 예약 전에 궁금한 것을 화면에서 먼저 확인합니다.</p>
+  <p class="lead">입술문신, 피부관리, 네일, 속눈썹. 1인 뷰티샵을 위한 스토리형 모션 홈페이지입니다. 스크롤하면 시술 과정이 이야기처럼 펼쳐지고, 손님은 예약 전에 궁금한 것을 화면에서 먼저 확인합니다.</p>
   <div class="grid">
     <a class="card" href="lip/"><div class="thumb" style="background-image:url(lip/img/cover.jpg)"></div>
       <div class="body"><span class="tag">STORY · 입술문신</span><h2>roa — Lip Atelier</h2><p>색소 한 방울이 입술에 번지고, D·0부터 D·30까지 회복 과정을 거쳐 내 색을 직접 입혀 보는 스토리형 페이지.</p><div class="go">스크롤해서 보기 →</div></div></a>
-    <a class="card" href="lip-lite/"><div class="thumb" style="background-image:url(lip-lite/img/cover.jpg)"></div>
+    <a class="card" href="skin/"><div class="thumb" style="background-image:url(skin/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">STORY · 피부관리</span><h2>gyeol — Skin Studio</h2><p>건조한 피부에 앰플 한 방울이 떨어져 촉촉하게 번지고, 마지막에 내 피부 고민을 골라 맞는 관리를 보는 스토리형 페이지.</p><div class="go">스크롤해서 보기 →</div></div></a>
+    <a class="card" href="nail/"><div class="thumb" style="background-image:url(nail/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">STORY · 네일</span><h2>nua — Nail Studio</h2><p>맨 손톱에 젤이 채워지고, 여섯 가지 디자인에 따라 화면 전체 색이 바뀌어요. 색과 옵션을 고르면 예상 금액이 바로 보여요.</p><div class="go">스크롤해서 보기 →</div></div></a>
+    <a class="card" href="lash/"><div class="thumb" style="background-image:url(lash/img/cover.jpg)"></div>
+      <div class="body"><span class="tag">STORY · 속눈썹</span><h2>dear — Lash Studio</h2><p>가는 모 한 올에서 J·C·CC·L 컬, 감은 눈에 한 올씩 채워져 눈을 뜨기까지. 컬과 길이를 골라 상담을 신청해요.</p><div class="go">스크롤해서 보기 →</div></div></a>
+    <a class="card wide" href="lip-lite/"><div class="thumb" style="background-image:url(lip-lite/img/cover.jpg)"></div>
       <div class="body"><span class="tag">LITE · 무료 시안</span><h2>roa — Try your colour</h2><p>첫 화면에서 바로 색을 입혀 보고 상담을 신청하는 한 페이지 버전. 가게 정보만 주시면 무료 시안으로 만들어 드려요.</p><div class="go">바로 보기 →</div></div></a>
   </div>
 </main>
