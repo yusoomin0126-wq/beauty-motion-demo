@@ -116,6 +116,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .lite .rail,.lite .hud,.lite .hint,.lite .bar{display:none}
 @media (max-width:760px){.scene.try>p{display:none}.lite .copy .cta{display:none}.lite .copy{bottom:88px}.lite .scene h2{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
+.intro{position:absolute;left:clamp(24px,6vw,96px);bottom:clamp(90px,14vh,160px);z-index:6;max-width:min(560px,80vw);color:#fff;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.intro .eyebrow{color:#fff;opacity:.85}.intro h1{font-family:var(--disp);font-weight:300;font-size:clamp(40px,5.6vw,88px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.01em}.intro h1 em{font-style:italic}.intro p{font-size:14px;opacity:.85}
+.playing .intro{opacity:1}.playing .word{opacity:0}.playing .copy,.playing .bookbar,.playing .top .pill{opacity:0;pointer-events:none}.copy,.bookbar,.top .pill{transition:opacity .8s}
+@media (max-width:760px){.intro{left:20px;right:20px;bottom:auto;top:calc(68px + 44vh + 24px);color:var(--light);text-shadow:none;transition:opacity .8s,color .4s}.lt .intro{color:var(--ink-l)}.intro .eyebrow{color:var(--rose)}.intro h1{font-size:40px}}
 .still,.still *{transition:none!important;animation:none!important}
 .scene h2 em{font-style:normal;color:var(--rose)}.blk-head h3 em,.visit h3 em{font-style:normal}.logo{font-style:normal;letter-spacing:.04em}
 .pick{display:flex;align-items:center;gap:18px;margin:20px 0 6px}
@@ -132,6 +136,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="stage">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="word" id="word">Yours</div>
+    <div class="intro" id="intro" aria-hidden="true"><span class="eyebrow">For iflylash</span><h1>이프리래쉬,<br><em>이렇게 움직이는<br>홈페이지.</em></h1><p>이프리래쉬 원장님께 드리는 시안</p></div>
     <div class="copy"><div class="scene try" data-i="0"><span class="eyebrow">이프리래쉬 · 부산진구</span><h2>어떤 눈매가<br><em>좋으세요?</em></h2><p>컬과 길이를 골라 보세요. 상담 때 눈매를 보고 함께 맞춰 드려요.</p><div class="pick"><svg viewBox="0 0 100 100" aria-hidden="true"><path id="cp" d="M20 92 C16 62 30 34 56 26"/></svg><div class="rows">
 <div class="chips txt" id="cc"><button data-c="0">J컬</button><button data-c="1" class="on">C컬</button><button data-c="2">CC컬</button><button data-c="3">L컬</button></div>
 <div class="chips txt" id="ll"><button data-c="0">9mm</button><button data-c="1">10mm</button><button data-c="2" class="on">11mm</button><button data-c="3">12mm</button></div></div></div>
@@ -195,10 +200,13 @@ function reveal(src,cx,cy,r,edge){var w=src.width,h=src.height;if(!rv||rv.width!
 function shade(bg){if(mobile())return;var sh=ctx.createLinearGradient(0,0,W*.62,0);sh.addColorStop(0,rgb(bg,.88));sh.addColorStop(.55,rgb(bg,.45));sh.addColorStop(1,rgb(bg,0));ctx.fillStyle=sh;ctx.fillRect(0,0,W*.62,H)}
 var pT=0,pS=0,last=performance.now(),LITE=true,STORY;
 if(LITE){document.body.classList.add('lite');pS=1}
+// Pitch pages play the whole story once on load, then settle on the try scene.
+var TF=location.search.match(/[?&]t=([0-9.]+)/),INTRO=LITE&&!!document.getElementById('intro')&&(!reduce||TF)&&!/[?&]p=/.test(location.search),t0=0,DUR=5200;
+if(INTRO){pS=0;document.body.classList.add('playing')}
 function target(){if(LITE){pT=1;return}var r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight;pT=clamp(-r.top/tot,0,1)}
 addEventListener('scroll',target,{passive:true});
 function size(){dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;STORY.layout()}
-function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;pS+=(pT-pS)*(reduce?1:1-Math.exp(-dt*6.5));var p=pS;
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;if(INTRO){if(!t0)t0=now;var k=TF?+TF[1]:clamp((now-t0)/DUR,0,1);pS=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;if(k>=1&&!TF){INTRO=false;document.body.classList.remove('playing')}}else pS+=(pT-pS)*(reduce?1:1-Math.exp(-dt*6.5));var p=pS;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   var bg=STORY.paint(p,dt);document.body.classList.toggle('lt',(.3*bg[0]+.59*bg[1]+.11*bg[2])>140);
   var si=0;for(var i=0;i<S.length;i++)if(p>=S[i].at)si=i;
