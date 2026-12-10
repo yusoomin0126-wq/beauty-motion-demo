@@ -58,19 +58,19 @@ button{font:inherit;color:inherit}
 .blk{padding:clamp(80px,10vw,140px) 0}
 .blk-head{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:end;margin-bottom:48px}
 .blk-head h3{font-family:var(--disp);font-weight:300;font-size:clamp(44px,5vw,72px);line-height:1}
-.blk-head h3 em{font-style:italic;color:var(--rose)}
+.blk-head h3 em{font-style:italic;color:var(--rose-ink,color-mix(in srgb,var(--rose) 60%,var(--dark)))}
 .blk-head p{color:var(--muted-l);max-width:460px}
 .menu-row{display:grid;grid-template-columns:60px 1.2fr 2fr 90px 130px;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line-l)}
 .menu-row:last-child{border-bottom:1px solid var(--line-l)}
-.menu-row .n{font-family:var(--disp);font-style:italic;color:var(--rose)}
-.menu-row h4{font-size:19px;font-weight:600}
+.menu-row .n{font-family:var(--disp);font-style:italic;color:var(--rose-ink,color-mix(in srgb,var(--rose) 60%,var(--dark)))}
+.menu-row>*{min-width:0}.menu-row h4{font-size:19px;font-weight:600;overflow-wrap:anywhere}
 .menu-row p{color:var(--muted-l);font-size:14px}
 .menu-row .t{font-size:13px;color:var(--muted-l)}
 .menu-row .pr{font-family:var(--disp);font-size:24px;text-align:right}
 .note{margin-top:20px;font-size:13px;color:var(--muted-l)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
 .three div{border-top:1px solid var(--ink-l);padding-top:22px}
-.three b{font-family:var(--disp);font-weight:300;font-size:64px;line-height:1;display:block;margin-bottom:18px;color:var(--rose)}
+.three b{font-family:var(--disp);font-weight:300;font-size:64px;line-height:1;display:block;margin-bottom:18px;color:var(--rose-ink,color-mix(in srgb,var(--rose) 60%,var(--dark)))}
 .three h4{font-size:18px;font-weight:600;margin-bottom:8px}.three p{color:var(--muted-l);font-size:14px}
 .faq details{border-top:1px solid var(--line-l)}.faq details:last-child{border-bottom:1px solid var(--line-l)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:17px;font-weight:500}
@@ -90,7 +90,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .dtl details{border-top:1px solid var(--line-l)}.dtl details:last-child{border-bottom:1px solid var(--line-l)}
 .dtl summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:baseline;padding:26px 0}.dtl summary::-webkit-details-marker{display:none}
 .dtl summary .n{font-family:var(--disp);font-style:italic;color:var(--rose)}.dtl summary b{font-size:19px;font-weight:600}.dtl summary i{font-style:normal;font-size:13px;color:var(--muted-l)}
-.dg{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(20px,3vw,40px);padding:0 0 30px 80px}.dg h5{font-size:12px;letter-spacing:.2em;color:var(--rose);margin-bottom:10px;font-weight:600}.dg p,.dg li{font-size:14px;color:var(--muted-l)}.dg ol{padding-left:18px}
+.dg{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:clamp(20px,3vw,40px);padding:0 0 30px 80px}.dg h5{font-size:12px;letter-spacing:.2em;color:var(--rose-ink,color-mix(in srgb,var(--rose) 60%,var(--dark)));margin-bottom:10px;font-weight:600}.dg p,.dg li{font-size:14px;color:var(--muted-l)}.dg ol{padding-left:18px}
 .cmp{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;user-select:none;touch-action:pan-y}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cmp-a{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.cmp-h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}.cmp-h i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.2)}
 .cmp-h i::before{content:"‹ ›";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-l);font-style:normal;font-size:16px;letter-spacing:4px}
@@ -170,6 +170,7 @@ body.lite{font-size:16px;line-height:1.75}
     <p class="note">시술 전 궁금한 점은 상담 때 편하게 물어봐 주세요.</p>
   </div></section>
   
+  
   <section class="blk" style="padding-top:0"><div class="wrap">
     <div class="blk-head"><h3>처음 오시면</h3><p>방문 당일 순서예요. 처음이라도 걱정하지 않으셔도 돼요.</p></div>
     <div class="three"><div><b>1</b><h4>상담 문의</h4><p>인스타그램 DM이나 전화로 원하는 날짜를 남겨 주세요.</p></div><div><b>2</b><h4>방문 · 상담</h4><p>시술 전에 원하는 스타일을 함께 정해요.</p></div><div><b>3</b><h4>시술 후 관리</h4><p>관리 방법은 시술 후 자세히 안내해 드려요.</p></div></div>
@@ -179,6 +180,7 @@ body.lite{font-size:16px;line-height:1.75}
     <details><summary>예약은 어떻게 하나요?</summary><p>인스타그램 DM이나 전화로 문의해 주시면 가능한 시간을 안내해 드려요.</p></details><details><summary>시술 시간은 얼마나 걸리나요?</summary><p>시술 종류와 상태에 따라 달라요. 상담 때 정확히 안내해 드려요.</p></details><details><summary>주차가 되나요?</summary><p>방문 전에 문의해 주시면 안내해 드려요.</p></details>
   </div></section>
 </div>
+
 <section class="blk visit" id="visit"><div class="wrap grid">
   <div><span class="eyebrow" style="color:var(--soft)">Visit dallybeauty</span><h3>중구,<br><em>달리뷰띠끄.</em></h3>
     <dl><div><dt>주소</dt><dd>부산 중구 구덕로 54-1 2층 203호</dd></div><div><dt>영업시간</dt><dd>매일 11:00–21:00</dd></div><div><dt>전화</dt><dd>0507-1351-2641</dd></div><div><dt>인스타그램</dt><dd>@dallybeauty_official</dd></div></dl>
