@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--dark:#1a0d10;--light:#f7eeea;--rose:#c25a62;--soft:#e9a3a3;--ink-d:#f6e9e4;--ink-l:#2e1a1d;--muted-d:rgba(246,233,228,.62);--muted-l:#7a5f62;--line-l:#e5d3ce;--line-d:rgba(246,233,228,.16);
---disp:"Fraunces",serif;--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--dark:#3a2e23;--light:#f6f1ea;--rose:#8d7357;--rose-ink:#6a533d;--soft:#c9b49a;--ink-d:#f8f4ee;--ink-l:#3a2e23;--muted-d:rgba(248,244,238,.72);--muted-l:#766957;--line-l:#ded3c3;--line-d:rgba(248,244,238,.2);--disp:"Cormorant Garamond","Noto Serif KR",serif}
+--disp:"Fraunces",serif;--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--dark:#281f17;--light:#f6f1ea;--rose:#8d7357;--rose-ink:#6a533d;--soft:#d5bfa4;--ink-d:#f8f4ee;--ink-l:#2e241b;--muted-d:rgba(248,244,238,.78);--muted-l:#635749;--line-l:#ded3c3;--line-d:rgba(248,244,238,.18);--disp:"Cormorant Garamond","Noto Serif KR",serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--dark);color:var(--ink-d);font-family:var(--sans);font-size:15px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden;transition:background .4s,color .4s}
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit}
 .logo small{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.2em;margin-left:10px;opacity:.7}
 .pill{border:1px solid currentColor;border-radius:99px;padding:9px 18px;font-size:13px}
 .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase}
-#story{position:relative;height:1050vh}
+#story{position:relative;height:760vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .word{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-62%);font-family:var(--disp);font-weight:300;font-style:italic;font-size:clamp(120px,19vw,300px);line-height:.8;color:color-mix(in srgb,var(--ink-d) 7%,transparent);pointer-events:none;white-space:nowrap}
@@ -121,114 +121,462 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .playing .intro{opacity:1}.playing .word{opacity:0}.playing .copy,.playing .bookbar,.playing .top .pill{opacity:0;pointer-events:none}.copy,.bookbar,.top .pill{transition:opacity .8s}
 @media (max-width:760px){.intro{left:20px;right:20px;bottom:auto;top:calc(68px + 44vh + 24px);color:var(--light);text-shadow:none;transition:opacity .8s,color .4s}.lt .intro{color:var(--ink-l)}.intro .eyebrow{color:var(--rose)}.intro h1{font-size:40px}}
 .still,.still *{transition:none!important;animation:none!important}
-.scene h2{font-weight:400;font-family:"Noto Serif KR",serif;letter-spacing:-.02em;word-break:keep-all;font-size:clamp(34px,3.6vw,58px);line-height:1.22}.scene h2 em{font-style:normal;color:var(--rose)}
-.rec-tag{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:500 13px/1 var(--sans,inherit);letter-spacing:.04em;color:var(--ink-l);background:color-mix(in srgb,#fff 70%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line-l);border-radius:99px;padding:10px 16px;opacity:0;transition:opacity .4s;pointer-events:none}
-.rec-tag i{display:block;width:72px;height:2px;background:var(--line-l);position:relative;overflow:hidden}.rec-tag i::after{content:"";position:absolute;inset:0;background:var(--rose);transform-origin:left;transform:scaleX(var(--w,0))}
-.rec-tag span{opacity:.45;transition:opacity .3s}.rec-tag span.on{opacity:1}
-@media (min-width:761px){.rec-tag{left:auto;right:6vw;transform:none}}@media (max-width:760px){.rec-tag{bottom:auto;top:calc(68px + max(200px,min(46vh,100vh - 430px)) - 54px);font-size:12px;padding:8px 12px}}
-.gal .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc((100vw - 1120px)/2)) 18px;scrollbar-width:thin}
-.gal .strip a{flex:0 0 auto;width:min(300px,72vw);aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--line-l)}
-.gal .strip a.tall{width:min(240px,62vw);aspect-ratio:9/16}
-.gal .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.gal .strip a:hover img{transform:scale(1.03)}
-.gal .strip span{position:absolute;left:12px;bottom:12px;font-size:12px;letter-spacing:.04em;color:#fff;background:rgba(58,46,35,.55);padding:6px 10px;border-radius:99px}
-.gal .strip a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.banner{position:relative;min-height:70vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(40,30,22,0) 30%,rgba(40,30,22,.72))}
-.banner .wrap{position:relative;z-index:2;padding-bottom:9vh}.banner .eyebrow{color:#efe3d3}.banner h3{font:400 clamp(34px,5vw,64px)/1.1 var(--disp);margin:10px 0 12px}.banner p{max-width:30em;margin:0 0 24px;color:rgba(255,255,255,.86)}
-.banner .cta{background:#fff;color:#3a2e23}
-.after{font-size:17px}.top .logo small{color:#574d43;opacity:1}
-.pm{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line-l)}
-.pm-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.pm-head h3{font:400 clamp(52px,7vw,104px)/.95 var(--disp);letter-spacing:-.01em;font-style:italic;color:var(--ink-l)}
-.pm-head p{color:var(--muted-l);max-width:30em;font-size:17px;line-height:1.75;justify-self:end}
-.tr{list-style:none;border-top:1px solid var(--ink-l)}
-.tr li{display:grid;grid-template-columns:56px 1.1fr 1.4fr 1fr auto;gap:28px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line-l)}
-.tr-n{font:400 20px var(--disp);color:var(--rose-ink)}
-.tr-t h4{font:400 clamp(24px,2.3vw,32px)/1.2 "Noto Serif KR",serif;letter-spacing:-.02em}
-.tr-t span{display:block;margin-top:6px;font:italic 400 17px var(--disp);color:var(--muted-l)}
-.tr p{color:var(--ink-l);line-height:1.7;font-size:16px}.tr .tr-f{color:var(--muted-l);font-size:15px}
-.tr-p{font-size:13px;color:var(--rose-ink);border:1px solid var(--rose-ink);border-radius:99px;padding:6px 12px;white-space:nowrap}
-.pr{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:p}
-.pr li{counter-increment:p;border-top:1px solid var(--ink-l);padding-top:22px}
-.pr li::before{content:counter(p,decimal-leading-zero);display:block;font:400 clamp(44px,4.5vw,64px)/1 var(--disp);color:var(--rose);margin-bottom:22px}
-.pr h4{font:500 20px "Noto Serif KR",serif;margin-bottom:10px}.pr p{color:var(--muted-l);font-size:16px;line-height:1.7}
-.rc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.rc-tabs button{font:500 15px inherit;font-family:inherit;padding:11px 20px;border-radius:99px;border:1px solid var(--line-l);background:transparent;color:var(--ink-l);cursor:pointer;min-height:44px}
+
+/* Top editorial navigation & sticky header offset */
+html{scroll-padding-top:96px}
+a,button,summary,[id]{scroll-margin-top:96px}
+.top-nav{display:flex;align-items:center;gap:28px;font-size:13px;letter-spacing:.02em;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .35s,transform .35s}
+.top.solid .top-nav{opacity:1;pointer-events:auto;transform:none}
+.top-nav a{position:relative;padding:6px 0;color:var(--ink-l);opacity:.78;transition:opacity .25s}
+.top-nav a:hover,.top-nav a:focus-visible{opacity:1}
+.top-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--rose-ink);transform:scaleX(0);transform-origin:left;transition:transform .28s}
+.top-nav a:hover::after{transform:scaleX(1)}
+.top .logo small{color:#574d43;opacity:1}
+.top.solid{border-bottom:1px solid color-mix(in srgb,var(--line-l) 75%,transparent)}
+@media (max-width:960px){.top-nav{display:none}}
+
+/* Story refinement */
+.lt .word{color:color-mix(in srgb,var(--ink-l) 4.5%,transparent)}
+.scene h2{font-weight:400;font-family:"Noto Serif KR",serif;letter-spacing:-.025em;word-break:keep-all;font-size:clamp(34px,3.6vw,58px);line-height:1.22}
+.scene h2 em{font-style:normal;color:var(--rose-ink)}
+.scene .cta{margin-top:24px}
+.rec-tag{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:500 13px/1 var(--sans,inherit);letter-spacing:.04em;color:var(--ink-l);background:color-mix(in srgb,#fff 78%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line-l);border-radius:99px;padding:10px 18px;opacity:0;transition:opacity .4s;pointer-events:none;box-shadow:0 10px 30px rgba(40,30,20,.08)}
+.rec-tag i{display:block;width:72px;height:2px;background:var(--line-l);position:relative;overflow:hidden}.rec-tag i::after{content:"";position:absolute;inset:0;background:var(--rose-ink);transform-origin:left;transform:scaleX(var(--w,0))}
+.rec-tag span{color:var(--muted-l);transition:color .3s}.rec-tag span.on{color:var(--ink-l);font-weight:600}
+@media (min-width:761px){.rec-tag{left:auto;right:6vw;transform:none}}
+@media (max-width:760px){.rec-tag{bottom:auto;top:calc(68px + max(200px,min(46vh,100vh - 430px)) - 54px);font-size:12px;padding:8px 12px}}
+
+/* Scroll reveal */
+[data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+[data-reveal].in,.still [data-reveal]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* Shared editorial rhythm */
+.after{font-size:16px}
+.pm{padding:clamp(76px,9vw,136px) 0;border-top:1px solid var(--line-l)}
+.pm-ph{border-top:0;background:linear-gradient(180deg,var(--light) 0%,#efe8dd 100%)}
+.pm-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,68px)}
+.pm-head .eyebrow,.ph-copy .eyebrow,.rc-side .eyebrow,.faq-side .eyebrow{display:block;color:var(--rose-ink);margin-bottom:14px}
+.pm-head h3,.rc-side h3,.faq-side h3{font:400 clamp(46px,6.2vw,88px)/.96 var(--disp);letter-spacing:-.015em;font-style:italic;color:var(--ink-l)}
+.pm-head h3 em{font-style:italic;color:var(--rose-ink)}
+.pm-head p{color:var(--muted-l);max-width:30em;font-size:16px;line-height:1.78;justify-self:end}
+.pm-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:28px;color:var(--ink-l);border-bottom:1px solid var(--ink-l);text-decoration:none;font-size:15px;font-weight:500;transition:opacity .25s,gap .25s}
+.pm-link:hover{opacity:.72;gap:12px}
+.pm-cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink-l);color:var(--light);border-radius:99px;padding:12px 14px 12px 24px;font-size:14px;font-weight:500;min-height:46px;transition:transform .25s,background .25s}
+.pm-cta i{width:28px;height:28px;border-radius:50%;background:var(--light);color:var(--ink-l);display:grid;place-items:center;font-style:normal}
+.pm-cta:hover{transform:translateY(-2px);background:#3f3125}
+
+/* Philosophy spread */
+.ph-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,6vw,92px);align-items:center}
+.ph-copy h3{font:400 clamp(32px,3.6vw,50px)/1.28 "Noto Serif KR",serif;letter-spacing:-.025em;color:var(--ink-l);margin-bottom:22px}
+.ph-copy h3 em{font-style:normal;color:var(--rose-ink)}
+.ph-lead{color:var(--muted-l);font-size:16px;line-height:1.85;max-width:36em;margin-bottom:36px}
+.ph-list{list-style:none;border-top:1px solid var(--line-l)}
+.ph-list li{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-l);align-items:baseline}
+.ph-list span{font:italic 400 18px var(--disp);color:var(--rose-ink)}
+.ph-list h4{font:500 16px var(--sans);color:var(--ink-l);margin-bottom:4px}
+.ph-list p{font-size:14px;color:var(--muted-l);line-height:1.68}
+.ph-media{margin:0}
+.ph-frame{border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--line-l);box-shadow:0 24px 60px rgba(46,36,27,.12)}
+.ph-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-media figcaption{margin-top:14px;font:italic 400 15px var(--disp);letter-spacing:.04em;color:var(--muted-l);text-align:right}
+
+/* Interactive Treatments showcase */
+.tr-split{display:grid;grid-template-columns:.88fr 1.12fr;gap:clamp(32px,5vw,72px);align-items:start}
+.tr-stage{position:sticky;top:104px}
+.tr-frame{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;background:var(--dark);box-shadow:0 24px 56px rgba(46,36,27,.12)}
+.tr-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .75s ease}
+.tr-img.on{opacity:1;transform:scale(1)}
+.tr-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,31,23,0) 48%,rgba(40,31,23,.84) 100%);pointer-events:none}
+.tr-cap{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;color:#fff}
+.tr-cap span{display:block;font:italic 400 15px var(--disp);letter-spacing:.06em;color:var(--soft);margin-bottom:6px}
+.tr-cap strong{display:block;font:400 26px/1.25 "Noto Serif KR",serif;margin-bottom:8px}
+.tr-cap p{font-size:14px;color:rgba(248,244,238,.86);line-height:1.55}
+.tr-list{list-style:none;border-top:1px solid var(--ink-l)}
+.tr-item{border-bottom:1px solid var(--line-l);transition:background .28s}
+.tr-btn{width:100%;text-align:left;background:transparent;border:0;padding:26px 18px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;cursor:pointer;position:relative;transition:padding .25s}
+.tr-item.on{background:#fffdf9}
+.tr-item.on .tr-btn::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:var(--rose-ink)}
+.tr-n{font:italic 400 20px var(--disp);color:var(--rose-ink);padding-top:4px}
+.tr-main{display:flex;flex-direction:column;gap:8px}
+.tr-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tr-title strong{font:400 clamp(21px,2vw,27px)/1.25 "Noto Serif KR",serif;letter-spacing:-.02em;color:var(--ink-l)}
+.tr-title em{font:italic 400 16px var(--disp);color:var(--muted-l)}
+.tr-desc{font-size:15px;color:var(--ink-l);line-height:1.68;opacity:.88}
+.tr-for{font-size:13px;color:var(--rose-ink);display:inline-flex;align-items:center;gap:6px}
+.tr-for::before{content:"—";opacity:.6}
+.tr-thumb{display:none}
+.tr-btn:focus-visible{outline:2px solid var(--rose-ink);outline-offset:-2px}
+.tr-foot{margin-top:44px;padding-top:28px;border-top:1px solid var(--line-l);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tr-foot p{color:var(--muted-l);font-size:14px;max-width:34em}
+
+/* Interactive Color Study / Pigment Moods */
+.pm-pl{background:#efe8dd}
+.pl-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+.pl-swatches{display:flex;flex-direction:column;gap:10px}
+.sw-btn{display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;text-align:left;padding:16px 20px;border-radius:16px;border:1px solid var(--line-l);background:rgba(255,253,249,.65);cursor:pointer;min-height:68px;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.sw-btn:hover{background:#fffdf9;transform:translateX(4px)}
+.sw-btn.on{background:#fffdf9;border-color:var(--ink-l);box-shadow:0 12px 28px rgba(46,36,27,.08)}
+.sw-dot{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--g) 0%,var(--c) 68%,color-mix(in srgb,var(--c) 70%,#281f17) 100%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.16),0 6px 14px rgba(0,0,0,.1)}
+.sw-meta strong{display:block;font:500 16px var(--sans);color:var(--ink-l)}
+.sw-meta em{display:block;font:italic 400 15px var(--disp);color:var(--muted-l)}
+.sw-code{font:500 11px var(--sans);letter-spacing:.14em;color:var(--muted-l)}
+.pl-card{background:#fffdf9;border:1px solid var(--line-l);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(46,36,27,.08)}
+.pl-visual{position:relative;min-height:220px;background:radial-gradient(circle at 68% 42%,var(--w) 0%,transparent 65%),linear-gradient(135deg,#faf5ee 0%,#f2e7dc 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background .45s}
+.pl-wash{position:absolute;width:280px;height:140px;border-radius:50%;background:var(--c);filter:blur(44px);opacity:.26;transition:background .45s}
+.pl-drop{position:relative;z-index:2;width:96px;height:96px;border-radius:50% 50% 50% 50% / 56% 56% 44% 44%;background:radial-gradient(circle at 34% 28%,var(--g) 0%,var(--c) 64%,color-mix(in srgb,var(--c) 72%,#281f17) 100%);box-shadow:0 18px 36px color-mix(in srgb,var(--c) 38%,transparent),inset 0 4px 10px rgba(255,255,255,.45);transition:background .45s,box-shadow .45s,transform .45s}
+.pl-badge{position:absolute;left:24px;top:22px;font:italic 500 14px var(--disp);letter-spacing:.08em;color:var(--ink-l);opacity:.78}
+.pl-body{padding:30px 32px 34px;display:flex;flex-direction:column;gap:16px;flex:1}
+.pl-body h4{font:400 30px/1.2 "Noto Serif KR",serif;color:var(--ink-l)}
+.pl-desc{font-size:15px;color:var(--muted-l);line-height:1.78}
+.pl-spec{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line-l)}
+.pl-spec dt{font-size:11px;letter-spacing:.14em;color:var(--rose-ink);margin-bottom:6px}
+.pl-spec dd{font-size:14px;color:var(--ink-l);line-height:1.55}
+.pl-note{margin-top:22px;font-size:13px;color:var(--muted-l)}
+
+/* Process */
+.pr{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:p}
+.pr li{counter-increment:p;border-top:1px solid var(--ink-l);padding-top:24px;position:relative}
+.pr li::before{content:counter(p,decimal-leading-zero);display:block;font:italic 400 clamp(44px,4.2vw,62px)/1 var(--disp);color:var(--rose-ink);margin-bottom:20px}
+.pr h4{font:500 19px "Noto Serif KR",serif;margin-bottom:10px;color:var(--ink-l)}
+.pr p{color:var(--muted-l);font-size:15px;line-height:1.72}
+
+/* Split Before & After Records */
+.rc-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:center}
+.rc-lead{color:var(--muted-l);font-size:15px;line-height:1.75;margin:18px 0 28px}
+.rc-tabs{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.rc-tabs button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;padding:15px 18px;border-radius:16px;border:1px solid var(--line-l);background:transparent;color:var(--ink-l);cursor:pointer;min-height:56px;transition:background .25s,border-color .25s,color .25s}
 .rc-tabs button[aria-selected=true]{background:var(--ink-l);color:var(--light);border-color:var(--ink-l)}
-.rc{aspect-ratio:16/10}.rc-cap{margin-top:16px;color:var(--muted-l);font-size:14px}
+.rc-tn{font:italic 400 18px var(--disp);opacity:.72}
+.rc-tm strong{display:block;font-size:15px;font-weight:500}
+.rc-tm em{display:block;font-style:normal;font-size:12px;opacity:.74;margin-top:2px}
+.rc-note{font-size:13px;color:var(--muted-l);line-height:1.6}
+.rc{aspect-ratio:16/11;border-radius:22px;box-shadow:0 24px 60px rgba(46,36,27,.14)}
+.rc-bar{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:13px;color:var(--muted-l)}
+
+/* Real Stories / Reviews */
 .rv{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.rv figure{grid-column:span 2;background:#fffdf9;border:1px solid var(--line-l);border-radius:20px;padding:32px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.rv figure:nth-child(1),.rv figure:nth-child(2){grid-column:span 3}
-.rv blockquote{font:400 clamp(18px,1.55vw,21px)/1.75 "Noto Serif KR",serif;letter-spacing:-.01em;color:var(--ink-l)}
-.rv blockquote::before{content:"“";display:block;font:400 64px/0.6 var(--disp);color:var(--rose);margin-bottom:14px}
-.rv figcaption{font-size:14px;color:var(--muted-l)}
-.pm-link{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;color:var(--ink-l);border-bottom:1px solid var(--ink-l);text-decoration:none;font-size:15px}
+.rv figure{grid-column:span 2;background:#fffdf9;border:1px solid var(--line-l);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:transform .3s,box-shadow .3s}
+.rv figure:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(46,36,27,.08)}
+.rv figure.feat{grid-column:span 3;padding:36px 34px}
+.rv blockquote{font:400 clamp(17px,1.45vw,20px)/1.78 "Noto Serif KR",serif;letter-spacing:-.01em;color:var(--ink-l)}
+.rv blockquote::before{content:"“";display:block;font:400 56px/0.55 var(--disp);color:var(--rose);margin-bottom:14px}
+.rv figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--line-l);font-size:13px;color:var(--muted-l)}
+.rv figcaption em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--rose-ink)}
+
+/* Dark Editorial Academy */
 .pm-ac{background:var(--dark);color:var(--ink-d);border-top:0}
-.ac{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:center}
-.ac h3{font:400 clamp(36px,4.2vw,60px)/1.2 "Noto Serif KR",serif;letter-spacing:-.02em;margin:16px 0 20px}.ac h3 em{font-style:normal;color:var(--soft)}
-.ac p{color:var(--muted-d);line-height:1.8}.pm-ac .eyebrow{color:var(--soft)}.pm-ac .pm-link{color:var(--ink-d);border-color:var(--ink-d)}
-.ac-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5}.ac-img img{width:100%;height:100%;object-fit:cover}
-.ac-works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(48px,6vw,88px)}
-.ac-works figure{margin:0}.ac-works img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
-.ac-works figcaption{margin-top:10px;font-size:14px;color:var(--muted-d)}
-.pm-faq details{border-bottom:1px solid var(--line-l);padding:26px 0}
-.pm-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:400 clamp(19px,1.8vw,24px) "Noto Serif KR",serif;min-height:44px;align-items:center}
-.pm-faq summary::-webkit-details-marker{display:none}.pm-faq summary::after{content:"+";font:300 28px var(--disp);color:var(--rose)}
-.pm-faq details[open] summary::after{content:"−"}.pm-faq details p{margin-top:14px;color:var(--muted-l);max-width:40em;line-height:1.8}
+.ac{display:grid;grid-template-columns:1fr .92fr;gap:clamp(32px,5vw,84px);align-items:center}
+.ac h3{font:400 clamp(34px,4vw,56px)/1.22 "Noto Serif KR",serif;letter-spacing:-.025em;margin:16px 0 22px}
+.ac h3 em{font-style:normal;color:var(--soft)}
+.ac p{color:var(--muted-d);line-height:1.85;max-width:30em}
+.pm-ac .eyebrow{color:var(--soft)}
+.pm-ac .pm-link{color:var(--ink-d);border-color:var(--ink-d)}
+.ac-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 26px 64px rgba(0,0,0,.34)}
+.ac-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ac-head{display:flex;justify-content:space-between;align-items:center;margin-top:clamp(52px,6vw,88px);padding-bottom:16px;border-bottom:1px solid var(--line-d);font-size:12px;letter-spacing:.16em;color:var(--soft)}
+.ac-works{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.ac-works figure{margin:0}
+.ac-wimg{overflow:hidden;border-radius:16px;background:rgba(255,255,255,.04)}
+.ac-works img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .55s ease}
+.ac-works figure:hover img{transform:scale(1.04)}
+.ac-works figcaption{margin-top:12px;font-size:14px;color:var(--muted-d)}
+
+/* 2-col Editorial FAQ */
+.faq-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(32px,5vw,80px);align-items:start}
+.faq-side{position:sticky;top:110px}
+.faq-side p{color:var(--muted-l);margin-top:18px;line-height:1.78;max-width:24em}
+.faq-list{border-top:1px solid var(--ink-l)}
+.pm-faq details{border-bottom:1px solid var(--line-l);padding:24px 0}
+.pm-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:400 clamp(18px,1.65vw,22px) "Noto Serif KR",serif;min-height:44px;align-items:center;color:var(--ink-l)}
+.pm-faq summary::-webkit-details-marker{display:none}
+.pm-faq summary::after{content:"+";font:300 28px var(--disp);color:var(--rose-ink);flex:0 0 auto}
+.pm-faq details[open] summary::after{content:"−"}
+.pm-faq details p{margin-top:14px;color:var(--muted-l);max-width:42em;line-height:1.82;font-size:15px}
+
+/* Mobile polish */
+@media (max-width:900px){
+  .ph-grid,.tr-split,.pl-grid,.rc-grid,.ac,.faq-grid{grid-template-columns:1fr}
+  .tr-stage,.faq-side{position:static}
+  .tr-stage{display:none}
+  .tr-btn{grid-template-columns:30px 1fr 76px;gap:12px;padding:22px 4px}
+  .tr-item.on .tr-btn::before{display:none}
+  .tr-thumb{display:block;width:76px;height:96px;border-radius:12px;overflow:hidden;background:var(--line-l)}
+  .tr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+}
 @media (max-width:760px){
-  .after{font-size:16px}
-  .pm-head{grid-template-columns:1fr;gap:16px}.pm-head p{justify-self:start}
-  .tr li{grid-template-columns:36px 1fr;gap:8px 14px;padding:26px 0}
-  .tr li>p,.tr .tr-p{grid-column:2}.tr .tr-p{justify-self:start;margin-top:6px}
-  .pr{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .after{font-size:15px}
+  .pm{padding:64px 0}
+  .pm-head{grid-template-columns:1fr;gap:14px;margin-bottom:34px}.pm-head p{justify-self:start}
+  .pl-swatches{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .sw-btn{grid-template-columns:32px 1fr;gap:10px;padding:12px;min-height:58px}
+  .sw-dot{width:28px;height:28px}.sw-code{display:none}
+  .pl-body{padding:24px 20px}.pl-spec{grid-template-columns:1fr;gap:12px}
+  .pr{grid-template-columns:1fr 1fr;gap:26px 18px}
   .rc{aspect-ratio:4/3}
-  .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:14px}
-  .rv figure{flex:0 0 84%;scroll-snap-align:start;padding:26px 22px}
-  .ac{grid-template-columns:1fr}.ac-works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -20px 0;padding:0 20px}
-  .ac-works figure{flex:0 0 62%;scroll-snap-align:start}
+  .rc-bar{flex-direction:column;gap:4px}
+  .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;gap:14px}
+  .rv figure,.rv figure.feat{flex:0 0 84%;scroll-snap-align:start;padding:26px 22px}
+  .ac-works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px;gap:14px}
+  .ac-works figure{flex:0 0 66%;scroll-snap-align:start}
 }</style>
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
-<header class="top" id="top"><a href="#story" class="logo">UNIEL<small>Lip design · Busan</small></a><a href="https://pf.kakao.com/_eXWxfG/chat" class="pill">카카오톡 상담</a></header>
+<header class="top" id="top"><a href="#story" class="logo">UNIEL<small>Lip design · Busan</small></a><nav class="top-nav" aria-label="주요 메뉴"><a href="#treatments">시술 안내</a><a href="#color-study">컬러 무드</a><a href="#records">경과 기록</a><a href="#reviews">후기</a><a href="#academy">아카데미</a><a href="#visit">오시는 길</a></nav><a href="https://pf.kakao.com/_eXWxfG/chat" class="pill">카카오톡 상담</a></header>
 <section id="story" aria-label="유니엘 스튜디오의 실제 사진으로 이어지는 이야기">
   <div class="stage">
     <canvas id="cv" aria-hidden="true"></canvas>
     <div class="word" id="word">Studio</div>
-    <div class="copy"><div class="scene" data-i="0"><span class="eyebrow">01 · UNIEL STUDIO · BUSAN</span><h2>나에게 어울리는 색,<br><em>자연스럽게 남는 아름다움.</em></h2><p>본연의 입술색과 분위기를 섬세하게 살핍니다. 한 사람을 위한 디자인, 부산 유니엘.</p></div><div class="scene" data-i="1"><span class="eyebrow">02 · 먼저, 당신의 이야기</span><h2>같은 색보다,<br><em>나에게 어울리는 아름다움.</em></h2><p>피부의 톤과 원래 입술의 색, 평소 즐겨 하는 메이크업까지. 한 사람의 이야기를 듣고 그에 어울리는 색을 고민합니다.</p></div><div class="scene" data-i="2"><span class="eyebrow">03 · 섬세한 조색</span><h2>본래의 입술색에서<br><em>시작하는 색.</em></h2><p>본래 입술색과 원하는 채도를 함께 고려해 색을 조합합니다.</p></div><div class="scene" data-i="3"><span class="eyebrow">04 · 실제 경과 기록</span><h2>시간이 지나도<br><em>자연스럽게.</em></h2><p>유니엘 인스타그램의 실제 시술·경과 기록입니다. 결과는 개인의 피부와 기존 색에 따라 다를 수 있습니다.</p></div><div class="scene" data-i="4"><span class="eyebrow">05 · UNIEL ACADEMY</span><h2>기본기부터 실습까지,<br><em>각자의 속도로.</em></h2><p>유니엘은 시술과 함께 교육도 이어갑니다. 기본기부터 실습까지, 각자의 속도에 맞춰 이어가는 배움.</p></div><div class="scene" data-i="5"><span class="eyebrow">06 · 부산 남천동</span><h2>우리, 유니엘에서<br><em>만나요.</em></h2><p>시술과 교육, 어떤 시작이든 편하게 이야기해 주세요. 카카오톡 채널에서 상담을 도와드립니다.</p><a class="cta" href="https://pf.kakao.com/_eXWxfG/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담하기</a></div></div>
+    <div class="copy"><div class="scene" data-i="0"><span class="eyebrow">01 · UNIEL STUDIO · BUSAN</span><h2>나에게 어울리는 색,<br><em>자연스럽게 남는 아름다움.</em></h2><p>본연의 입술색과 분위기를 섬세하게 살립니다. 한 사람을 위한 디자인, 부산 유니엘.</p></div><div class="scene" data-i="1"><span class="eyebrow">02 · 먼저, 당신의 이야기</span><h2>같은 색보다,<br><em>나에게 어울리는 아름다움.</em></h2><p>피부의 톤과 원래 입술의 색, 평소 즐겨 하는 메이크업까지. 한 사람의 이야기를 듣고 그에 어울리는 색을 고민합니다.</p></div><div class="scene" data-i="2"><span class="eyebrow">03 · 섬세한 조색</span><h2>본래의 입술색에서<br><em>시작하는 색.</em></h2><p>본래 입술색과 원하는 채도를 함께 고려해 색을 조합합니다.</p></div><div class="scene" data-i="3"><span class="eyebrow">04 · 실제 경과 기록</span><h2>시간이 지나도<br><em>자연스럽게.</em></h2><p>유니엘 인스타그램의 실제 시술·경과 기록입니다. 결과는 개인의 피부와 기존 색에 따라 다를 수 있습니다.</p></div></div>
     <div class="rec-tag" id="recTag" aria-hidden="true"><span id="recA">2024.05.18</span><i></i><span id="recB">2026.04.26</span></div>
-    <nav class="rail"><a href="#" data-i="0">Studio</a><a href="#" data-i="1">Listen</a><a href="#" data-i="2">Color</a><a href="#" data-i="3">Record</a><a href="#" data-i="4">Academy</a><a href="#" data-i="5">Visit</a></nav>
+    <nav class="rail"><a href="#" data-i="0">Studio</a><a href="#" data-i="1">Listen</a><a href="#" data-i="2">Color</a><a href="#" data-i="3">Record</a></nav>
     <div class="hint" id="hint">SCROLL</div><div class="bar" id="bar"></div>
   </div>
 </section>
 <div class="after">
+<section class="pm pm-ph" id="philosophy"><div class="wrap ph-grid">
+  <div class="ph-copy" data-reveal>
+    <span class="eyebrow">UNIEL Philosophy</span>
+    <h3>유행하는 색이 아니라,<br><em>얼굴의 온도</em>에서 시작합니다.</h3>
+    <p class="ph-lead">같은 색소라도 입술 본연의 톤과 피부 밝기에 따라 완전히 다르게 발색됩니다. 유니엘은 평소 쓰시는 색조 화장품과 얼굴의 명암·채도를 함께 보며, 시간이 지나도 어색하지 않은 한 사람만의 색을 조색합니다.</p>
+    <ul class="ph-list"><li><span>01</span><div><h4>1:1 퍼스널 조색</h4><p>평소 쓰는 립 제품과 피부 톤을 대조해 명암·채도·온도를 맞춥니다.</p></div></li><li><span>02</span><div><h4>프라이빗 스튜디오</h4><p>한 타임 한 분만 예약받아 디자인과 상담에 온전히 집중합니다.</p></div></li><li><span>03</span><div><h4>시간이 증명하는 자연스러움</h4><p>탈각 직후보다 몇 달, 몇 년 뒤까지 맑게 남는 발색을 기준으로 삼습니다.</p></div></li></ul>
+  </div>
+  <figure class="ph-media" data-reveal>
+    <div class="ph-frame"><img src="img/studio-hero.jpg" alt="유니엘 스튜디오의 색소와 꽃 오브제" loading="lazy"></div>
+    <figcaption>Studio UNIEL · Namcheon-dong, Busan</figcaption>
+  </figure>
+</div></section>
+
 <section class="pm pm-tr" id="treatments"><div class="wrap">
-  <div class="pm-head"><h3>Treatments</h3><p>유니엘에서 받을 수 있는 시술이에요. 금액은 입술 상태와 디자인에 따라 달라 상담 때 안내해 드려요.</p></div>
-  <ol class="tr"><li><span class="tr-n">01</span><div class="tr-t"><h4>입술 디자인</h4><span>Lip Design</span></div><p>본래 입술색과 피부 톤, 평소 메이크업을 함께 보고 나에게 어울리는 색으로 입혀요.</p><p class="tr-f">맨입술에 자연스러운 혈색을 원하는 분</p><span class="tr-p">상담 후 안내</span></li><li><span class="tr-n">02</span><div class="tr-t"><h4>다크립 톤업 · 립라인 커버</h4><span>Tone-up &amp; Cover</span></div><p>어둡거나 갈색으로 보이는 입술 라인을 맑은 색으로 정리해요.</p><p class="tr-f">립라이너로 늘 가리던 분</p><span class="tr-p">상담 후 안내</span></li><li><span class="tr-n">03</span><div class="tr-t"><h4>퍼스널 컬러 진단</h4><span>Personal Color</span></div><p>쓰고 계신 색조 화장품을 얼굴에 대 보며 명암, 채도, 온도를 하나하나 설명해 드려요.</p><p class="tr-f">나에게 어울리는 색을 정확히 알고 싶은 분</p><span class="tr-p">상담 후 안내</span></li><li><span class="tr-n">04</span><div class="tr-t"><h4>눈썹 · 헤어라인</h4><span>Brow &amp; Hairline</span></div><p>눈썹과 헤어라인을 함께 정리해 아침 준비 시간을 줄여요.</p><p class="tr-f">화장 없이도 또렷한 인상을 원하는 분</p><span class="tr-p">상담 후 안내</span></li><li><span class="tr-n">05</span><div class="tr-t"><h4>눈썹 + 입술 세트</h4><span>Brow &amp; Lip Set</span></div><p>눈썹과 입술을 한 번에 디자인해 얼굴 전체의 균형을 맞춰요.</p><p class="tr-f">한 번에 정리하고 싶은 분</p><span class="tr-p">상담 후 안내</span></li></ol>
+  <div class="pm-head" data-reveal>
+    <div><span class="eyebrow">01 · Treatments</span><h3>Treatments</h3></div>
+    <p>유니엘에서 받을 수 있는 시술이에요. 금액은 입술 상태와 디자인에 따라 달라 상담 때 안내해 드려요.</p>
+  </div>
+  <div class="tr-split">
+    <div class="tr-stage" data-reveal>
+      <div class="tr-frame">
+        <img src="img/drop-after.jpg" alt="입술 디자인" class="tr-img on" data-ti="0" loading="eager"><img src="img/ba-after.jpg" alt="다크립 톤업 · 립라인 커버" class="tr-img" data-ti="1" loading="lazy"><img src="img/color-study.jpg" alt="퍼스널 컬러 진단" class="tr-img" data-ti="2" loading="lazy"><img src="img/room.jpg" alt="눈썹 · 헤어라인" class="tr-img" data-ti="3" loading="lazy"><img src="img/studio-hero.jpg" alt="눈썹 + 입술 세트" class="tr-img" data-ti="4" loading="lazy">
+        <div class="tr-cap">
+          <span id="trCapNo">01 · Lip Design</span>
+          <strong id="trCapName">입술 디자인</strong>
+          <p id="trCapFor">맨입술에 자연스러운 혈색을 원하는 분</p>
+        </div>
+      </div>
+    </div>
+    <ol class="tr-list" data-reveal>
+      <li class="tr-item on" data-ti="0">
+        <button type="button" class="tr-btn" aria-expanded="true" data-ti="0">
+          <span class="tr-n">01</span>
+          <span class="tr-main">
+            <span class="tr-title"><strong>입술 디자인</strong><em>Lip Design</em></span>
+            <span class="tr-desc">본래 입술색과 피부 톤, 평소 메이크업을 함께 보고 나에게 어울리는 색으로 입혀요.</span>
+            <span class="tr-for">맨입술에 자연스러운 혈색을 원하는 분</span>
+          </span>
+          <span class="tr-thumb" aria-hidden="true"><img src="img/drop-after.jpg" alt="" loading="lazy"></span>
+        </button>
+      </li>
+      <li class="tr-item" data-ti="1">
+        <button type="button" class="tr-btn" aria-expanded="false" data-ti="1">
+          <span class="tr-n">02</span>
+          <span class="tr-main">
+            <span class="tr-title"><strong>다크립 톤업 · 립라인 커버</strong><em>Tone-up &amp; Cover</em></span>
+            <span class="tr-desc">어둡거나 갈색으로 보이는 입술 라인을 맑은 색으로 정리해요.</span>
+            <span class="tr-for">립라이너로 늘 가리던 분</span>
+          </span>
+          <span class="tr-thumb" aria-hidden="true"><img src="img/ba-after.jpg" alt="" loading="lazy"></span>
+        </button>
+      </li>
+      <li class="tr-item" data-ti="2">
+        <button type="button" class="tr-btn" aria-expanded="false" data-ti="2">
+          <span class="tr-n">03</span>
+          <span class="tr-main">
+            <span class="tr-title"><strong>퍼스널 컬러 진단</strong><em>Personal Color</em></span>
+            <span class="tr-desc">쓰고 계신 색조 화장품을 얼굴에 대 보며 명암, 채도, 온도를 하나하나 설명해 드려요.</span>
+            <span class="tr-for">나에게 어울리는 색을 정확히 알고 싶은 분</span>
+          </span>
+          <span class="tr-thumb" aria-hidden="true"><img src="img/color-study.jpg" alt="" loading="lazy"></span>
+        </button>
+      </li>
+      <li class="tr-item" data-ti="3">
+        <button type="button" class="tr-btn" aria-expanded="false" data-ti="3">
+          <span class="tr-n">04</span>
+          <span class="tr-main">
+            <span class="tr-title"><strong>눈썹 · 헤어라인</strong><em>Brow &amp; Hairline</em></span>
+            <span class="tr-desc">눈썹과 헤어라인을 함께 정리해 아침 준비 시간을 줄여요.</span>
+            <span class="tr-for">화장 없이도 또렷한 인상을 원하는 분</span>
+          </span>
+          <span class="tr-thumb" aria-hidden="true"><img src="img/room.jpg" alt="" loading="lazy"></span>
+        </button>
+      </li>
+      <li class="tr-item" data-ti="4">
+        <button type="button" class="tr-btn" aria-expanded="false" data-ti="4">
+          <span class="tr-n">05</span>
+          <span class="tr-main">
+            <span class="tr-title"><strong>눈썹 + 입술 세트</strong><em>Brow &amp; Lip Set</em></span>
+            <span class="tr-desc">눈썹과 입술을 한 번에 디자인해 얼굴 전체의 균형을 맞춰요.</span>
+            <span class="tr-for">한 번에 정리하고 싶은 분</span>
+          </span>
+          <span class="tr-thumb" aria-hidden="true"><img src="img/studio-hero.jpg" alt="" loading="lazy"></span>
+        </button>
+      </li>
+    </ol>
+  </div>
+  <div class="tr-foot" data-reveal>
+    <p>금액은 본래 입술색과 디자인 범위에 따라 달라 카카오톡 상담 시 사진으로 정확히 안내해 드려요.</p>
+    <a class="pm-cta" href="https://pf.kakao.com/_eXWxfG/chat" target="_blank" rel="noopener noreferrer">카카오톡으로 시술 상담하기 <i>→</i></a>
+  </div>
 </div></section>
-<section class="pm pm-pr"><div class="wrap">
-  <div class="pm-head"><h3>How it goes</h3><p>처음 연락부터 리터치까지의 순서예요.</p></div>
-  <ol class="pr"><li><h4>상담</h4><p>카카오톡 채널로 원하는 분위기와 방문 일정을 이야기해요.</p></li><li><h4>컬러 진단</h4><p>평소 쓰는 화장품과 얼굴을 함께 보며 어울리는 색을 골라요.</p></li><li><h4>디자인 · 시술</h4><p>입술 결과 라인에 맞춰 디자인을 확인한 뒤 시술해요.</p></li><li><h4>리터치</h4><p>색이 자리 잡은 뒤 다시 만나 한 번 더 다듬어요.</p></li></ol>
+
+<section class="pm pm-pl" id="color-study"><div class="wrap">
+  <div class="pm-head" data-reveal>
+    <div><span class="eyebrow">Color Study</span><h3>Pigment<br><em>Moods.</em></h3></div>
+    <p>유니엘이 자주 조색하는 다섯 가지 무드예요. 색상을 눌러 어떤 입술과 분위기에 어울리는지 살펴보세요.</p>
+  </div>
+  <div class="pl-grid" data-reveal>
+    <div class="pl-swatches" role="tablist" aria-label="유니엘 시그니처 컬러 무드">
+      
+      <button type="button" role="tab" class="sw-btn on" aria-selected="true" data-si="0">
+        <span class="sw-dot" style="--c:#c96f78;--g:#eab6bc"></span>
+        <span class="sw-meta"><strong>소프트 로즈</strong><em>Soft Rose</em></span>
+        <span class="sw-code">NO. 01</span>
+      </button>
+      <button type="button" role="tab" class="sw-btn" aria-selected="false" data-si="1">
+        <span class="sw-dot" style="--c:#d8826e;--g:#f2c2b5"></span>
+        <span class="sw-meta"><strong>클리어 피치</strong><em>Clear Peach</em></span>
+        <span class="sw-code">NO. 02</span>
+      </button>
+      <button type="button" role="tab" class="sw-btn" aria-selected="false" data-si="2">
+        <span class="sw-dot" style="--c:#c66a64;--g:#e9b5b0"></span>
+        <span class="sw-meta"><strong>뮤트 코랄</strong><em>Muted Coral</em></span>
+        <span class="sw-code">NO. 03</span>
+      </button>
+      <button type="button" role="tab" class="sw-btn" aria-selected="false" data-si="3">
+        <span class="sw-dot" style="--c:#a8515a;--g:#daa1a7"></span>
+        <span class="sw-meta"><strong>웜 피그</strong><em>Warm Fig</em></span>
+        <span class="sw-code">NO. 04</span>
+      </button>
+      <button type="button" role="tab" class="sw-btn" aria-selected="false" data-si="4">
+        <span class="sw-dot" style="--c:#cf8b7a;--g:#eed0c7"></span>
+        <span class="sw-meta"><strong>톤업 뉴트럴</strong><em>Tone-up Neutral</em></span>
+        <span class="sw-code">NO. 05</span>
+      </button>
+    </div>
+    <div class="pl-card" id="plCard" style="--c:#c96f78;--w:rgba(201,111,120,.22);--g:#eab6bc">
+      <div class="pl-visual" aria-hidden="true">
+        <div class="pl-drop"></div>
+        <div class="pl-wash"></div>
+        <span class="pl-badge" id="plCode">NO. 01 · Soft Rose</span>
+      </div>
+      <div class="pl-body">
+        <h4 id="plName">소프트 로즈</h4>
+        <p class="pl-desc" id="plDesc">과하게 붉지 않고 수채화처럼 맑게 스며드는 장밋빛 혈색. 민낯에도 얼굴이 화사해 보입니다.</p>
+        <dl class="pl-spec">
+          <div><dt>추천 톤</dt><dd id="plTone">여름 쿨 · 뉴트럴 라이트</dd></div>
+          <div><dt>어울리는 입술</dt><dd id="plBest">푸른 기가 돌거나 창백해 보이는 맨입술</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <p class="pl-note" data-reveal>화면 색상은 이해를 돕기 위한 무드 가이드예요. 실제 시술 색상은 방문 시 본래 입술색에 맞춰 1:1로 새로 조색합니다.</p>
 </div></section>
-<section class="pm pm-rc" id="records"><div class="wrap">
-  <div class="pm-head"><h3>Before &amp; after</h3><p>유니엘 인스타그램의 실제 기록이에요. 탭을 바꾸고 손잡이를 좌우로 움직여 보세요.</p></div>
-  <div class="rc-tabs" role="tablist"><button role="tab" aria-selected="true" data-i="0">입술 디자인</button><button role="tab" aria-selected="false" data-i="1">2년 뒤의 입술</button><button role="tab" aria-selected="false" data-i="2">갈색 립라인 커버</button></div>
-  <div class="cmp rc" id="rc"><img id="rcB" src="img/drop-before.jpg" alt="시술 전"><div class="cmp-a" id="rcAw"><img id="rcA" src="img/drop-after.jpg" alt="시술 후"></div><span class="cmp-l">BEFORE</span><span class="cmp-r">AFTER</span><div class="cmp-h" id="rcH"><i></i></div><input type="range" min="0" max="100" value="50" id="rcR" aria-label="시술 전후 비교"></div>
-  <p class="rc-cap"><span id="rcC">유니엘 시술 기록</span> · 결과는 개인의 피부와 기존 색에 따라 다를 수 있습니다.</p>
+
+<section class="pm pm-pr" id="process"><div class="wrap">
+  <div class="pm-head" data-reveal>
+    <div><span class="eyebrow">02 · Process</span><h3>How it goes</h3></div>
+    <p>처음 연락부터 리터치까지, 한 분만을 위한 네 단계의 흐름이에요.</p>
+  </div>
+  <ol class="pr" data-reveal><li><h4>상담</h4><p>카카오톡 채널로 원하는 분위기와 방문 일정을 이야기해요.</p></li><li><h4>컬러 진단</h4><p>평소 쓰는 화장품과 얼굴을 함께 보며 어울리는 색을 골라요.</p></li><li><h4>디자인 · 시술</h4><p>입술 결과 라인에 맞춰 디자인을 확인한 뒤 시술해요.</p></li><li><h4>리터치</h4><p>색이 자리 잡은 뒤 다시 만나 한 번 더 다듬어요.</p></li></ol>
 </div></section>
+
+<section class="pm pm-rc" id="records"><div class="wrap rc-grid">
+  <div class="rc-side" data-reveal>
+    <span class="eyebrow">03 · Real Records</span>
+    <h3>Before &amp; after</h3>
+    <p class="rc-lead">유니엘 인스타그램의 실제 기록이에요. 탭을 바꾸고 손잡이를 좌우로 움직여 보세요.</p>
+    <div class="rc-tabs" role="tablist" aria-label="시술 전후 기록 선택">
+      <button type="button" role="tab" aria-selected="true" data-i="0">
+        <span class="rc-tn">01</span>
+        <span class="rc-tm"><strong>입술 디자인</strong><em>유니엘 시술 기록</em></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-i="1">
+        <span class="rc-tn">02</span>
+        <span class="rc-tm"><strong>2년 뒤의 입술</strong><em>2024.05.18 → 2026.04.26</em></span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-i="2">
+        <span class="rc-tn">03</span>
+        <span class="rc-tm"><strong>갈색 립라인 커버</strong><em>아카데미 단과반 실습작</em></span>
+      </button>
+    </div>
+    <p class="rc-note">결과는 개인의 피부와 기존 색에 따라 다를 수 있습니다.</p>
+  </div>
+  <div class="rc-stage" data-reveal>
+    <div class="cmp rc" id="rc">
+      <img id="rcB" src="img/drop-before.jpg" alt="시술 전">
+      <div class="cmp-a" id="rcAw"><img id="rcA" src="img/drop-after.jpg" alt="시술 후"></div>
+      <span class="cmp-l">BEFORE</span>
+      <span class="cmp-r">AFTER</span>
+      <div class="cmp-h" id="rcH"><i></i></div>
+      <input type="range" min="0" max="100" value="50" id="rcR" aria-label="시술 전후 비교">
+    </div>
+    <div class="rc-bar"><span id="rcC">유니엘 시술 기록</span><span>좌우로 드래그해 비교해 보세요</span></div>
+  </div>
+</div></section>
+
 <section class="pm pm-rv" id="reviews"><div class="wrap">
-  <div class="pm-head"><h3>Real stories</h3><p>카카오톡으로 받은 실제 후기 일부를 옮겨 적었어요.</p></div>
-  <div class="rv" tabindex="0" role="region" aria-label="고객 후기"><figure><blockquote>색소 하나하나 얼굴에 대보면서 제 얼굴에 맞는 입술 색깔을 찾아주셔서, 처음 하는 사람들도 어려움 없이 잘 어울리는 색으로 할 수 있을 것 같아요.</blockquote><figcaption>울산에서 오신 고객님 · 입술 문신</figcaption></figure><figure><blockquote>제가 가지고 있는 색조 화장품 가져오라고 하셔서, 그 중에 잘 쓰고 있는 것과 어울리지 않는 것을 구분해 주셔서 저한테 어울리는 색이 어떤 건지 알 수 있었어요.</blockquote><figcaption>퍼스널 컬러 진단 · 입술</figcaption></figure><figure><blockquote>입술 바깥 라인이 어두워서 항상 스트레스였는데, 맑고 이쁘게 잘 커버해 주셔서 만족해요.</blockquote><figcaption>립라인 커버 고객님</figcaption></figure><figure><blockquote>눈썹만 있어도 인상이 또렷… 친절하고 세심하게 요구사항이나 수정사항을 물어봐 주셔서 의견 얘기하기 너무 편했습니다.</blockquote><figcaption>눈썹 + 헤어라인 세트</figcaption></figure><figure><blockquote>멀리서 찾아갔지만 너무 꼼꼼히 시술해 주셔서 전혀 후회 없는 결과물 같아요. 친구들이 다들 너무 잘 됐다고 관심 가져요.</blockquote><figcaption>첫 시술 고객님</figcaption></figure></div>
-  <a class="pm-link" href="https://www.instagram.com/stories/highlights/18007984889215684/" target="_blank" rel="noopener noreferrer">인스타그램에서 후기 원본 보기</a>
+  <div class="pm-head" data-reveal>
+    <div><span class="eyebrow">04 · Verified Reviews</span><h3>Real stories</h3></div>
+    <p>카카오톡으로 받은 실제 후기 일부를 옮겨 적었어요.</p>
+  </div>
+  <div class="rv" tabindex="0" role="region" aria-label="고객 후기" data-reveal>
+    <figure class="feat">
+      <blockquote>색소 하나하나 얼굴에 대보면서 제 얼굴에 맞는 입술 색깔을 찾아주셔서, 처음 하는 사람들도 어려움 없이 잘 어울리는 색으로 할 수 있을 것 같아요.</blockquote>
+      <figcaption><span>울산에서 오신 고객님 · 입술 문신</span><em>실제 카톡 후기</em></figcaption>
+    </figure>
+    <figure class="feat">
+      <blockquote>제가 가지고 있는 색조 화장품 가져오라고 하셔서, 그 중에 잘 쓰고 있는 것과 어울리지 않는 것을 구분해 주셔서 저한테 어울리는 색이 어떤 건지 알 수 있었어요.</blockquote>
+      <figcaption><span>퍼스널 컬러 진단 · 입술</span><em>실제 카톡 후기</em></figcaption>
+    </figure>
+    <figure class="">
+      <blockquote>입술 바깥 라인이 어두워서 항상 스트레스였는데, 맑고 이쁘게 잘 커버해 주셔서 만족해요.</blockquote>
+      <figcaption><span>립라인 커버 고객님</span><em>실제 카톡 후기</em></figcaption>
+    </figure>
+    <figure class="">
+      <blockquote>눈썹만 있어도 인상이 또렷… 친절하고 세심하게 요구사항이나 수정사항을 물어봐 주셔서 의견 얘기하기 너무 편했습니다.</blockquote>
+      <figcaption><span>눈썹 + 헤어라인 세트</span><em>실제 카톡 후기</em></figcaption>
+    </figure>
+    <figure class="">
+      <blockquote>멀리서 찾아갔지만 너무 꼼꼼히 시술해 주셔서 전혀 후회 없는 결과물 같아요. 친구들이 다들 너무 잘 됐다고 관심 가져요.</blockquote>
+      <figcaption><span>첫 시술 고객님</span><em>실제 카톡 후기</em></figcaption>
+    </figure>
+  </div>
+  <a class="pm-link" href="https://www.instagram.com/stories/highlights/18007984889215684/" target="_blank" rel="noopener noreferrer">인스타그램에서 후기 원본 보기 →</a>
 </div></section>
-<section class="pm pm-ac" id="academy"><div class="wrap ac">
-  <div class="ac-copy"><span class="eyebrow">UNIEL Academy</span><h3>기본기부터 실습까지,<br><em>각자의 속도로.</em></h3><p>유니엘은 시술과 함께 교육도 이어갑니다. 아래는 수강생 실습작이에요.</p><a class="pm-link" href="https://uniel-busan.netlify.app/academy.html" target="_blank" rel="noopener noreferrer">아카데미 안내 보기</a></div>
+
+<section class="pm pm-ac" id="academy"><div class="wrap ac" data-reveal>
+  <div class="ac-copy">
+    <span class="eyebrow">UNIEL Academy</span>
+    <h3>기본기부터 실습까지,<br><em>각자의 속도로.</em></h3>
+    <p>유니엘은 시술과 함께 교육도 이어갑니다. 아래는 수강생 실습작이에요.</p>
+    <a class="pm-link" href="https://uniel-busan.netlify.app/academy.html" target="_blank" rel="noopener noreferrer">아카데미 안내 보기 →</a>
+  </div>
   <figure class="ac-img"><img src="img/atelier.jpg" alt="유니엘 스튜디오의 오브제" loading="lazy"></figure>
-</div><div class="wrap"><div class="ac-works" tabindex="0" role="region" aria-label="수강생 실습작"><figure><img src="img/case-4.jpg" alt="네일샵 원장님, 첫 실습" loading="lazy"><figcaption>네일샵 원장님, 첫 실습</figcaption></figure><figure><img src="img/case-5.jpg" alt="단과반 실습작" loading="lazy"><figcaption>단과반 실습작</figcaption></figure><figure><img src="img/case-6.jpg" alt="갈색 립라인 커버, 단과반" loading="lazy"><figcaption>갈색 립라인 커버, 단과반</figcaption></figure><figure><img src="img/work-3.jpg" alt="눈썹 전문 원장님, 단과반 첫 실습" loading="lazy"><figcaption>눈썹 전문 원장님, 단과반 첫 실습</figcaption></figure></div></div></section>
-<section class="pm pm-faq"><div class="wrap">
-  <div class="pm-head"><h3>Questions</h3><p>상담 때 자주 받는 질문이에요.</p></div>
-  <details><summary>상담은 어떻게 하나요?</summary><p>카카오톡 채널로 원하는 분위기와 일정을 남겨 주세요. 방문 전 일정과 상세 위치도 카카오톡으로 안내해 드려요.</p></details><details><summary>시술 금액은 얼마인가요?</summary><p>입술 상태와 디자인에 따라 달라요. 상담 때 사진을 보고 정확히 안내해 드려요.</p></details><details><summary>아프지 않을까 걱정돼요.</summary><p>느끼는 정도는 사람마다 달라요. 후기 중에는 '아플까 봐 긴장했는데 참을 수 있는 정도였다'는 이야기가 있어요.</p></details><details><summary>멀리서 가도 될까요?</summary><p>울산 등 다른 지역에서도 찾아오세요. 일정은 카카오톡으로 미리 맞춰 드려요.</p></details><details><summary>리터치도 하나요?</summary><p>네. 색이 자리 잡은 뒤 다시 방문해 다듬어요. 시기는 상담 때 안내해 드려요.</p></details>
+</div><div class="wrap" data-reveal>
+  <div class="ac-head"><span>STUDENT WORKS</span><span>수강생 실제 실습 기록</span></div>
+  <div class="ac-works" tabindex="0" role="region" aria-label="수강생 실습작"><figure><div class="ac-wimg"><img src="img/case-4.jpg" alt="네일샵 원장님, 첫 실습" loading="lazy"></div><figcaption>네일샵 원장님, 첫 실습</figcaption></figure><figure><div class="ac-wimg"><img src="img/case-5.jpg" alt="단과반 실습작" loading="lazy"></div><figcaption>단과반 실습작</figcaption></figure><figure><div class="ac-wimg"><img src="img/case-6.jpg" alt="갈색 립라인 커버, 단과반" loading="lazy"></div><figcaption>갈색 립라인 커버, 단과반</figcaption></figure><figure><div class="ac-wimg"><img src="img/work-3.jpg" alt="눈썹 전문 원장님, 단과반 첫 실습" loading="lazy"></div><figcaption>눈썹 전문 원장님, 단과반 첫 실습</figcaption></figure></div>
+</div></section>
+
+<section class="pm pm-faq" id="faq"><div class="wrap faq-grid">
+  <div class="faq-side" data-reveal>
+    <span class="eyebrow">05 · FAQ</span>
+    <h3>Questions</h3>
+    <p>상담 때 자주 받는 질문이에요. 궁금한 점이 남아 있다면 카카오톡으로 편하게 물어봐 주세요.</p>
+    <a class="pm-link" href="https://pf.kakao.com/_eXWxfG/chat" target="_blank" rel="noopener noreferrer">카카오톡 1:1 문의하기 →</a>
+  </div>
+  <div class="faq-list" data-reveal>
+    <details open><summary><span>상담은 어떻게 하나요?</span></summary><p>카카오톡 채널로 원하는 분위기와 일정을 남겨 주세요. 방문 전 일정과 상세 위치도 카카오톡으로 안내해 드려요.</p></details><details><summary><span>시술 금액은 얼마인가요?</span></summary><p>입술 상태와 디자인에 따라 달라요. 상담 때 사진을 보고 정확히 안내해 드려요.</p></details><details><summary><span>아프지 않을까 걱정돼요.</span></summary><p>느끼는 정도는 사람마다 달라요. 후기 중에는 '아플까 봐 긴장했는데 참을 수 있는 정도였다'는 이야기가 있어요.</p></details><details><summary><span>멀리서 가도 될까요?</span></summary><p>울산 등 다른 지역에서도 찾아오세요. 일정은 카카오톡으로 미리 맞춰 드려요.</p></details><details><summary><span>리터치도 하나요?</span></summary><p>네. 색이 자리 잡은 뒤 다시 방문해 다듬어요. 시기는 상담 때 안내해 드려요.</p></details>
+  </div>
 </div></section>
   
   
@@ -247,7 +595,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <div class="bookbar"><a href="#treatments">시술 보기</a><a href="https://pf.kakao.com/_eXWxfG/chat" class="main">카카오톡 상담</a></div>
 <script>
 (function(){
-var S=[{"word":"Studio","at":0},{"word":"Listen","at":0.17},{"word":"Color","at":0.33},{"word":"Record","at":0.5},{"word":"Academy","at":0.68},{"word":"Visit","at":0.84}];
+var S=[{"word":"Studio","at":0},{"word":"Listen","at":0.25},{"word":"Color","at":0.5},{"word":"Record","at":0.75}];
 var still=/[?&]still/.test(location.search),reduce=still||matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)document.body.classList.add('still');
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story'),top=document.getElementById('top');
 var scenes=[].slice.call(document.querySelectorAll('.scene')),rail=[].slice.call(document.querySelectorAll('.rail a')),word=document.getElementById('word');
@@ -296,17 +644,70 @@ function chips(sel,fn){var bs=[].slice.call(document.querySelectorAll(sel+' butt
 var cmpR=document.getElementById('cmpR');if(cmpR)cmpR.addEventListener('input',function(){document.getElementById('cmpA').style.clipPath='inset(0 0 0 '+cmpR.value+'%)';document.getElementById('cmpH').style.left=cmpR.value+'%'});
 function josa(nm){var cc=nm.charCodeAt(nm.length-1)-44032;return(cc>=0&&cc<11172&&cc%28&&cc%28!==8)?'으로':'로'}
 
-var F=[{"img":"drop-before.jpg","focus":{"x":0.5,"y":0.5},"in":0,"out":0.17,"drop":[0.012,0.05,0.13],"hit":{"x":0.5,"y":0.47}},{"img":"drop-after.jpg","focus":{"x":0.5,"y":0.5},"in":0,"out":0.17,"after":true},{"img":"room.jpg","focus":{"x":0.5,"y":0.55},"in":0.17,"out":0.33},{"img":"color-study.jpg","focus":{"x":0.5,"y":0.45},"in":0.33,"out":0.48},{"img":"case-8.jpg","crop":[0,0,1,0.47],"focus":{"x":0.5,"y":0.5},"in":0.48,"out":0.68,"wipe":[0.53,0.64]},{"img":"case-8.jpg","crop":[0,0.53,1,0.47],"focus":{"x":0.5,"y":0.5},"in":0.48,"out":0.68,"after":true},{"img":"atelier.jpg","focus":{"x":0.5,"y":0.6},"in":0.68,"out":0.84},{"img":"exterior.jpg","focus":{"x":0.5,"y":0.45},"in":0.84,"out":1}],REC={"from":"2024.05.18","to":"2026.04.26","show":[0.5,0.67],"wipe":[0.53,0.64]},IM=[],R=[],tag=document.getElementById('recTag'),ra=document.getElementById('recA'),rb=document.getElementById('recB'),
+var F=[{"img":"drop-before.jpg","focus":{"x":0.5,"y":0.5},"in":0,"out":0.26,"drop":[0.02,0.08,0.2],"hit":{"x":0.5,"y":0.47}},{"img":"drop-after.jpg","focus":{"x":0.5,"y":0.5},"in":0,"out":0.26,"after":true},{"img":"room.jpg","focus":{"x":0.5,"y":0.55},"in":0.25,"out":0.51},{"img":"color-study.jpg","focus":{"x":0.5,"y":0.45},"in":0.5,"out":0.76},{"img":"case-8.jpg","crop":[0,0,1,0.47],"focus":{"x":0.5,"y":0.5},"in":0.75,"out":1,"wipe":[0.8,0.94]},{"img":"case-8.jpg","crop":[0,0.53,1,0.47],"focus":{"x":0.5,"y":0.5},"in":0.75,"out":1,"after":true}],REC={"from":"2024.05.18","to":"2026.04.26","show":[0.76,1],"wipe":[0.8,0.94]},IM=[],R=[],tag=document.getElementById('recTag'),ra=document.getElementById('recA'),rb=document.getElementById('recB'),
 light=(function(n,d){var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return hex(v||d)})("--light","f6f1ea");
 function srcRect(f,img){var c=f.crop||[0,0,1,1];return[img.width*c[0],img.height*c[1],img.width*c[2],img.height*c[3]]}
 function draw(i,a,z){var f=F[i],img=IM[i],r=R[i];if(!img||a<=0)return;var s=srcRect(f,img),w=r.w*z,h=r.h*z,x=r.x-(w-r.w)*f.focus.x,y=r.y-(h-r.h)*f.focus.y;
   ctx.globalAlpha=a;ctx.drawImage(img,s[0],s[1],s[2],s[3],x,y,w,h);ctx.globalAlpha=1}
 var RC=[{"label":"입술 디자인","before":"drop-before.jpg","after":"drop-after.jpg","cap":"유니엘 시술 기록"},{"label":"2년 뒤의 입술","before":"rec8-before.jpg","after":"rec8-after.jpg","cap":"2024.05.18 → 2026.04.26"},{"label":"갈색 립라인 커버","before":"ba-before.jpg","after":"ba-after.jpg","cap":"아카데미 단과반 실습작"}];
-// Before/after records: tabs swap the pair, the range input moves the divider.
-function rcInit(){window.__rc=1;var r=document.getElementById('rcR');if(!r)return;var aw=document.getElementById('rcAw'),h=document.getElementById('rcH'),A=document.getElementById('rcA'),B=document.getElementById('rcB'),C=document.getElementById('rcC');
-  function set(v){aw.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%'}r.addEventListener('input',function(){set(r.value)});set(50);
-  [].forEach.call(document.querySelectorAll('.rc-tabs button'),function(b){b.addEventListener('click',function(){var it=RC[+b.dataset.i];B.src='img/'+it.before;A.src='img/'+it.after;C.textContent=it.cap;r.value=50;set(50);
-    [].forEach.call(document.querySelectorAll('.rc-tabs button'),function(x){x.setAttribute('aria-selected',x===b)})})})}
+var TR=[{"name":"입술 디자인","en":"Lip Design","img":"drop-after.jpg","text":"본래 입술색과 피부 톤, 평소 메이크업을 함께 보고 나에게 어울리는 색으로 입혀요.","for":"맨입술에 자연스러운 혈색을 원하는 분"},{"name":"다크립 톤업 · 립라인 커버","en":"Tone-up & Cover","img":"ba-after.jpg","text":"어둡거나 갈색으로 보이는 입술 라인을 맑은 색으로 정리해요.","for":"립라이너로 늘 가리던 분"},{"name":"퍼스널 컬러 진단","en":"Personal Color","img":"color-study.jpg","text":"쓰고 계신 색조 화장품을 얼굴에 대 보며 명암, 채도, 온도를 하나하나 설명해 드려요.","for":"나에게 어울리는 색을 정확히 알고 싶은 분"},{"name":"눈썹 · 헤어라인","en":"Brow & Hairline","img":"room.jpg","text":"눈썹과 헤어라인을 함께 정리해 아침 준비 시간을 줄여요.","for":"화장 없이도 또렷한 인상을 원하는 분"},{"name":"눈썹 + 입술 세트","en":"Brow & Lip Set","img":"studio-hero.jpg","text":"눈썹과 입술을 한 번에 디자인해 얼굴 전체의 균형을 맞춰요.","for":"한 번에 정리하고 싶은 분"}];
+var PL=[{"name":"소프트 로즈","en":"Soft Rose","code":"NO. 01","hex":"#c96f78","wash":"rgba(201,111,120,.22)","glow":"#eab6bc","tone":"여름 쿨 · 뉴트럴 라이트","best":"푸른 기가 돌거나 창백해 보이는 맨입술","desc":"과하게 붉지 않고 수채화처럼 맑게 스며드는 장밋빛 혈색. 민낯에도 얼굴이 화사해 보입니다."},{"name":"클리어 피치","en":"Clear Peach","code":"NO. 02","hex":"#d8826e","wash":"rgba(216,130,110,.22)","glow":"#f2c2b5","tone":"봄 웜 · 라이트 웜","best":"칙칙함을 걷어내고 생기 있는 인상을 원할 때","desc":"살구빛이 감도는 투명한 피치 톤. 립밤만 발라도 정돈된 생기가 자연스럽게 살아납니다."},{"name":"뮤트 코랄","en":"Muted Coral","code":"NO. 03","hex":"#c66a64","wash":"rgba(198,106,100,.22)","glow":"#e9b5b0","tone":"가을 웜 · 소프트 뉴트럴","best":"원래 입술색과 어우러지는 차분한 혈색을 원할 때","desc":"채도를 한 톤 낮춰 데일리 메이크업과 이질감 없이 녹아드는 고급스러운 코랄 무드입니다."},{"name":"웜 피그","en":"Warm Fig","code":"NO. 04","hex":"#a8515a","wash":"rgba(168,81,90,.22)","glow":"#daa1a7","tone":"가을 딥 · 겨울 브라이트","best":"입술 윤곽이 흐릿해 또렷한 포인트를 원할 때","desc":"무화과처럼 깊이감 있는 로즈 브라운 계열. 화장 없이도 이목구비가 정돈되어 보입니다."},{"name":"톤업 뉴트럴","en":"Tone-up Neutral","code":"NO. 05","hex":"#cf8b7a","wash":"rgba(207,139,122,.22)","glow":"#eed0c7","tone":"다크립 · 갈색 립라인 중화","best":"입술 외곽이 어둡거나 립라이너로 늘 가리던 입술","desc":"어두운 멜라닌 톤을 먼저 밝고 균일하게 정돈해, 어떤 립 제품을 발라도 본래 색이 맑게 올라오게 합니다."}];
+
+function initInteractive(){
+  window.__uiInit=1;
+  // 1) Before/after records comparator
+  var r=document.getElementById('rcR');
+  if(r){
+    var aw=document.getElementById('rcAw'),h=document.getElementById('rcH'),A=document.getElementById('rcA'),B=document.getElementById('rcB'),C=document.getElementById('rcC');
+    function set(v){aw.style.clipPath='inset(0 0 0 '+v+'%)';h.style.left=v+'%'}
+    r.addEventListener('input',function(){set(r.value)});set(50);
+    [].forEach.call(document.querySelectorAll('.rc-tabs button'),function(b){
+      b.addEventListener('click',function(){
+        var it=RC[+b.dataset.i];B.src='img/'+it.before;A.src='img/'+it.after;C.textContent=it.cap;r.value=50;set(50);
+        [].forEach.call(document.querySelectorAll('.rc-tabs button'),function(x){x.setAttribute('aria-selected',x===b)});
+      });
+    });
+  }
+  // 2) Treatments live photo preview
+  var trBtns=[].slice.call(document.querySelectorAll('.tr-btn'));
+  var trItems=[].slice.call(document.querySelectorAll('.tr-item'));
+  var trImgs=[].slice.call(document.querySelectorAll('.tr-img'));
+  var trNo=document.getElementById('trCapNo'),trNm=document.getElementById('trCapName'),trFor=document.getElementById('trCapFor');
+  function pickTr(idx){
+    var it=TR[idx];if(!it)return;
+    trItems.forEach(function(el,j){el.classList.toggle('on',j===idx)});
+    trBtns.forEach(function(el,j){el.setAttribute('aria-expanded',j===idx)});
+    trImgs.forEach(function(el,j){el.classList.toggle('on',j===idx)});
+    if(trNo)trNo.textContent=String(idx+1).padStart(2,'0')+' · '+it.en;
+    if(trNm)trNm.textContent=it.name;
+    if(trFor)trFor.textContent=it.for;
+  }
+  trBtns.forEach(function(b){
+    var idx=+b.dataset.ti;
+    b.addEventListener('click',function(){pickTr(idx)});
+    b.addEventListener('mouseenter',function(){if(innerWidth>900)pickTr(idx)});
+    b.addEventListener('focus',function(){if(innerWidth>900)pickTr(idx)});
+  });
+  // 3) Pigment Mood interactive swatches
+  var swBtns=[].slice.call(document.querySelectorAll('.sw-btn'));
+  var plCard=document.getElementById('plCard'),plCode=document.getElementById('plCode'),plName=document.getElementById('plName'),plDesc=document.getElementById('plDesc'),plTone=document.getElementById('plTone'),plBest=document.getElementById('plBest');
+  swBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var sw=PL[+b.dataset.si];if(!sw||!plCard)return;
+      swBtns.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+      plCard.style.setProperty('--c',sw.hex);plCard.style.setProperty('--w',sw.wash);plCard.style.setProperty('--g',sw.glow);
+      plCode.textContent=sw.code+' · '+sw.en;plName.textContent=sw.name;plDesc.textContent=sw.desc;plTone.textContent=sw.tone;plBest.textContent=sw.best;
+    });
+  });
+  // 4) Scroll reveal
+  var revs=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(reduce||'IntersectionObserver' in window===false){revs.forEach(function(el){el.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    revs.forEach(function(el){io.observe(el)});
+  }
+}
+
 // A colour drop falls onto the lips; the healed result spreads out from where it lands.
 function dropFx(k,a,p,z){var f=F[k],r=R[k],img=IM[k+1];if(!r||!img)return;
   var w=r.w*z,h=r.h*z,ox=r.x-(w-r.w)*f.focus.x,oy=r.y-(h-r.h)*f.focus.y,hx=ox+w*f.hit.x,hy=oy+h*f.hit.y,d=f.drop,
@@ -316,21 +717,22 @@ function dropFx(k,a,p,z){var f=F[k],r=R[k],img=IM[k+1];if(!r||!img)return;
   if(p>d[0]-.006&&fall<1){var dr=Math.max(9,Math.min(W,H)*.018),dy=mix(r.y-dr*3,hy-dr,fall*fall);ctx.globalAlpha=a;
     ctx.fillStyle='#c4555f';ctx.beginPath();ctx.moveTo(hx,dy-dr*2.1);ctx.bezierCurveTo(hx+dr*.2,dy-dr*1.2,hx+dr,dy-dr*.4,hx+dr,dy+dr*.2);ctx.arc(hx,dy+dr*.2,dr,0,Math.PI);ctx.bezierCurveTo(hx-dr,dy-dr*.4,hx-dr*.2,dy-dr*1.2,hx,dy-dr*2.1);ctx.fill();
     ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(hx-dr*.35,dy-dr*.1,dr*.18,dr*.34,-.4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}}
+
 STORY={assets:F.map(function(f){return f.img}),
 init:function(i){IM=i},
 layout:function(){R=F.map(function(f,k){var img=IM[k];if(!img)return null;var s=srcRect(f,img);return place(s[2],s[3],f.focus,{zoom:1.02,fx:.66,mfill:1,mh:.46})})},
 paint:function(p){
   var bg=light;ctx.fillStyle=rgb(bg);ctx.fillRect(0,0,W,H);
   var r0=R[0];if(!r0)return bg;ctx.save();clipBox(r0);
-  for(var k=0;k<F.length;k++){var f=F[k],a=k===0?1:sm(f.in,f.in+.08,p),nx=null;for(var j=k+1;j<F.length;j++)if(!F[j].after){nx=F[j];break}if(f.after)continue;if(nx)a*=1-sm(nx.in+.06,nx.in+.08,p);
+  for(var k=0;k<F.length;k++){var f=F[k],a=k===0?1:sm(f.in,f.in+.05,p),nx=null;for(var j=k+1;j<F.length;j++)if(!F[j].after){nx=F[j];break}if(f.after)continue;if(nx)a*=1-sm(nx.in+.03,nx.in+.05,p);
     if(a<=0)continue;var lp=clamp((p-f.in)/(f.out-f.in),0,1);
     if(f.drop){draw(k,a,mix(1.06,1,lp));dropFx(k,a,p,mix(1.06,1,lp))}
     else if(f.wipe){draw(k,a,1.02);var wp=sm(f.wipe[0],f.wipe[1],p);if(wp>0){var r=R[k],img=IM[k+1];
         if(img){var s2=srcRect(F[k+1],img);ctx.save();ctx.beginPath();ctx.rect(r.x,r.y,r.w*wp,r.h);ctx.clip();ctx.globalAlpha=a;ctx.drawImage(img,s2[0],s2[1],s2[2],s2[3],r.x-(r.w*.02)*F[k+1].focus.x,r.y-(r.h*.02)*F[k+1].focus.y,r.w*1.02,r.h*1.02);ctx.restore();ctx.globalAlpha=1;
           if(wp<1){var lx=r.x+r.w*wp;ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(lx-1,r.y,2,r.h)}}}}
-    else if(!f.after)draw(k,a,mix(1.08,1,lp))}
+    else if(!f.after)draw(k,a,mix(1.06,1,lp))}
   shade(bg);ctx.restore();return bg},
-ui:function(p){if(!window.__rc)rcInit();var on=p>REC.show[0]&&p<REC.show[1],wp=sm(REC.wipe[0],REC.wipe[1],p);tag.style.opacity=on?1:0;tag.style.setProperty('--w',wp);ra.classList.toggle('on',wp<.5);rb.classList.toggle('on',wp>=.5)}};
+ui:function(p){if(!window.__uiInit)initInteractive();var on=p>REC.show[0]&&p<REC.show[1],wp=sm(REC.wipe[0],REC.wipe[1],p);tag.style.opacity=on?1:0;tag.style.setProperty('--w',wp);ra.classList.toggle('on',wp<.5);rb.classList.toggle('on',wp>=.5)}};
 Promise.all(STORY.assets.map(function(a){return load('img/'+a)})).then(function(imgs){STORY.init(imgs);size();
   var q=location.search.match(/[?&]p=([0-9.]+)/);if(q){scrollTo(0,story.offsetTop+(story.offsetHeight-innerHeight)*+q[1]);pS=+q[1]}
   target();if(reduce)pS=pT;requestAnimationFrame(frame)});
