@@ -1,74 +1,411 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뷰티샵 모션 홈페이지 · 포트폴리오</title>
-<meta name="description" content="1인 뷰티샵을 위한 스토리형 모션 홈페이지 포트폴리오.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BM Studio — 1인 뷰티샵 모션 홈페이지</title>
+<meta name="description" content="인스타 대신, 링크 하나로 예약까지. 1인 뷰티샵 전용 스토리형 모션 홈페이지 제작 스튜디오 BM. 월 유지비 0원, 선시안 후결정, 129,000원부터.">
+<meta property="og:title" content="BM Studio — 1인 뷰티샵 모션 홈페이지">
+<meta property="og:description" content="실제 매장 '유니엘'과 4대 뷰티 업종 모션 홈페이지를 직접 스크롤해 보세요. 월 유지비 0원, 무료 시안 먼저 확인.">
+<meta property="og:image" content="sales/img/uniel-d1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#1a0d10;--ink:#f6e9e4;--muted:rgba(246,233,228,.62);--rose:#e9a3a3;--line:rgba(246,233,228,.16)}
+:root{
+  --dark:#1c1612;--dark2:#261e18;--light:#f5efe6;--paper:#fbf8f3;--card:#fffdf9;
+  --gold:#d5b994;--gold-ink:#7a5b39;--ink-d:#f7f2eb;--muted-d:rgba(247,242,235,.74);
+  --ink-l:#241c15;--muted-l:#625649;--line-d:rgba(247,242,235,.15);--line-l:#ded4c6;
+  --disp:"Cormorant Garamond","Noto Serif KR",serif;
+  --serif:"Noto Serif KR",serif;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,sans-serif;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+a,button,summary,[id]{scroll-margin-top:88px}
+body{background:var(--light);color:var(--ink-l);font-family:var(--sans);font-size:16px;line-height:1.72;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{padding:28px 0}header .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.24em;color:var(--muted)}
-h1{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(48px,8vw,104px);line-height:1;margin:clamp(40px,8vw,90px) 0 24px;letter-spacing:-.02em}
-h1 em{color:var(--rose)}
-.lead{color:var(--muted);max-width:520px;font-size:16px;margin-bottom:56px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-bottom:80px}
-.card{display:block;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:border-color .3s,transform .3s}
-.card:hover{border-color:var(--rose);transform:translateY(-4px)}
-.thumb{aspect-ratio:16/10;background:center/cover no-repeat}
-.body{padding:24px 26px 28px}
-.tag{font-size:11px;letter-spacing:.2em;color:var(--rose)}
-.card h2{font-family:"Fraunces",serif;font-weight:300;font-size:32px;margin:8px 0 6px}
-.card p{color:var(--muted);font-size:14px}
-.go{margin-top:18px;font-size:13px}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12px;color:var(--muted)}
-.wide{grid-column:1/-1}.wide .thumb{aspect-ratio:16/6}
-.tabs{display:flex;gap:10px;margin:-24px 0 48px;flex-wrap:wrap}.tabs a{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:12px;letter-spacing:.16em}
-.tier{padding-bottom:70px}.th{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid var(--line);padding:22px 0 26px}.th span{font-size:13px;letter-spacing:.18em;color:var(--rose)}.th p{color:var(--muted);font-size:14px;max-width:520px}
-.grid{padding-bottom:0}.four{grid-template-columns:repeat(4,1fr)}.four .card h2{font-size:22px}.four .body{padding:18px 18px 20px}.four .card p{font-size:13px}
-@media (max-width:980px){.four{grid-template-columns:1fr 1fr}}
-@media (max-width:720px){.grid,.four{grid-template-columns:1fr}.th{flex-direction:column;gap:8px}.wide .thumb{aspect-ratio:16/10}}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+
+/* Header */
+.top{position:sticky;top:0;z-index:50;background:rgba(28,22,18,.92);color:var(--ink-d);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
+.top .wrap{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:baseline;gap:10px;font-family:var(--disp);font-size:28px;font-style:italic;font-weight:500;letter-spacing:.02em}
+.logo small{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.nav{display:flex;gap:28px;font-size:14px;color:var(--muted-d)}
+.nav a{padding:8px 0;transition:color .2s}
+.nav a:hover{color:var(--ink-d)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:99px;background:var(--gold);color:var(--dark);font-size:13px;font-weight:700;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-1px);background:#e3cba9}
+@media (max-width:860px){.nav{display:none}}
+
+/* Hero */
+.hero{background:radial-gradient(circle at 75% 25%,rgba(213,185,148,.14),transparent 52%),var(--dark);color:var(--ink-d);padding:clamp(56px,7vw,96px) 0 clamp(68px,8vw,108px);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(36px,5vw,72px);align-items:center}
+.hero .eyebrow{color:var(--gold);margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.8vw,64px);line-height:1.18;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{margin:24px 0 34px;font-size:17px;color:var(--muted-d);max-width:30em;line-height:1.78}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font-size:15px;font-weight:700;border:1px solid var(--line-d);transition:transform .22s,background .22s,border-color .22s}
+.btn.solid{background:var(--ink-d);color:var(--dark);border-color:var(--ink-d)}
+.btn.solid:hover{transform:translateY(-2px);background:#fff}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line-d)}
+.trust b{display:block;font-family:var(--disp);font-size:32px;font-weight:500;color:var(--gold);line-height:1.1}
+.trust span{display:block;margin-top:6px;font-size:13px;color:var(--muted-d)}
+
+/* Live Interactive Phone Stage */
+.stage-col{display:flex;flex-direction:column;align-items:center}
+.phone{width:min(344px,100%);aspect-ratio:9/18.2;border-radius:46px;background:#110d0a;padding:12px;border:1px solid rgba(213,185,148,.28);box-shadow:0 36px 80px -20px rgba(0,0,0,.72)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:35px;background:#f6f1ea}
+.switcher{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.switcher button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--muted-d);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.switcher button[aria-selected="true"]{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.stage-hint{margin-top:10px;font-size:13px;color:var(--muted-d);text-align:center}
+
+/* Shared Section Rhythm */
+section.sec{padding:clamp(72px,9vw,124px) 0;border-top:1px solid var(--line-l)}
+.sec-head{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.sec-head h2{font-family:var(--disp);font-style:italic;font-weight:400;font-size:clamp(42px,5.6vw,76px);line-height:.98;color:var(--ink-l);margin-top:10px}
+.sec-head h2 span{font-family:var(--serif);font-style:normal;font-size:clamp(30px,3.4vw,44px);display:block;margin-top:8px;letter-spacing:-.025em;line-height:1.25}
+.sec-head p{color:var(--muted-l);max-width:30em;justify-self:end;font-size:16px}
+
+/* Featured Client Case */
+.feat{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,4vw,56px);background:var(--dark);color:var(--ink-d);border-radius:28px;overflow:hidden;padding:clamp(24px,3.5vw,44px);align-items:center;box-shadow:0 28px 64px rgba(28,22,18,.18)}
+.feat-media{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feat-media img{border-radius:16px;aspect-ratio:16/10;object-fit:cover;width:100%;border:1px solid var(--line-d)}
+.feat-media img.main{grid-column:span 2;aspect-ratio:16/9}
+.feat-copy .eyebrow{color:var(--gold);margin-bottom:14px}
+.feat-copy h3{font-family:var(--serif);font-size:clamp(26px,2.8vw,38px);font-weight:500;line-height:1.28;margin-bottom:16px}
+.feat-copy p{color:var(--muted-d);font-size:15px;margin-bottom:22px}
+.feat-list{list-style:none;display:grid;gap:10px;margin-bottom:28px;font-size:14px;color:var(--ink-d)}
+.feat-list li::before{content:"✓ ";color:var(--gold);font-weight:700}
+
+/* 4-Industry Interactive Portfolio */
+.tier-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(44px,5vw,68px) 0 24px;padding-bottom:18px;border-bottom:1px solid var(--line-l)}
+.tier-bar h3{font-family:var(--serif);font-size:24px;font-weight:500}
+.tier-toggle{display:inline-flex;background:#e8dfd3;padding:4px;border-radius:99px;gap:4px}
+.tier-toggle button{min-height:40px;padding:0 18px;border-radius:99px;border:0;background:transparent;color:var(--muted-l);font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.tier-toggle button[aria-pressed="true"]{background:var(--dark);color:var(--ink-d)}
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wcard{background:var(--card);border:1px solid var(--line-l);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s,border-color .28s}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(36,28,21,.09);border-color:var(--gold-ink)}
+.wcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.wbody{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wtag{font-size:12px;font-weight:700;color:var(--gold-ink)}
+.wbody h4{font-family:var(--serif);font-size:20px;font-weight:500}
+.wbody p{font-size:14px;color:var(--muted-l);flex:1}
+.wgo{margin-top:10px;font-size:14px;font-weight:700;color:var(--ink-l)}
+
+/* Why BM / Numbers */
+.sec-why{background:#ece4d8}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-card{background:var(--card);border:1px solid var(--line-l);border-radius:22px;padding:34px 30px}
+.why-num{font-family:var(--disp);font-style:italic;font-size:58px;line-height:1;color:var(--gold-ink);margin-bottom:18px}
+.why-card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin-bottom:10px}
+.why-card p{font-size:15px;color:var(--muted-l)}
+
+/* Pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line-l);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+.plan.pick{background:var(--dark);color:var(--ink-d);border-color:var(--dark);box-shadow:0 24px 60px rgba(28,22,18,.18)}
+.plan .badge{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#efe7dc;color:var(--gold-ink);margin-bottom:14px}
+.plan.pick .badge{background:var(--gold);color:var(--dark)}
+.plan h3{font-family:var(--serif);font-size:24px;font-weight:500}
+.plan .price{font-family:var(--disp);font-size:44px;font-weight:500;margin:10px 0 4px;line-height:1.1}
+.plan .meta{font-size:14px;color:var(--muted-l);margin-bottom:22px}
+.plan.pick .meta{color:var(--muted-d)}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:15px;margin-bottom:28px;flex:1}
+.plan li::before{content:"· ";color:var(--gold-ink);font-weight:700}
+.plan.pick li::before{color:var(--gold)}
+.plan .pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;font-size:15px;font-weight:700;border:1px solid var(--ink-l);transition:.2s}
+.plan .pbtn:hover{background:var(--ink-l);color:var(--light)}
+.plan.pick .pbtn{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.plan.pick .pbtn:hover{background:#e3cba9}
+.fine{margin-top:22px;font-size:14px;color:var(--muted-l)}
+
+/* Process & FAQ */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink-l);padding-top:22px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--disp);font-style:italic;font-size:46px;line-height:1;color:var(--gold-ink);margin-bottom:14px}
+.steps h3{font-family:var(--serif);font-size:19px;margin-bottom:8px}
+.steps p{font-size:14px;color:var(--muted-l)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,72px);align-items:start}
+.faq-list{border-top:1px solid var(--ink-l)}
+.faq-list details{border-bottom:1px solid var(--line-l);padding:22px 0}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-size:19px;font-weight:500;min-height:44px;align-items:center}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font-family:var(--disp);font-size:28px;color:var(--gold-ink)}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list p{margin-top:12px;font-size:15px;color:var(--muted-l);line-height:1.8}
+
+/* Final CTA & Footer */
+.cta-band{background:var(--dark);color:var(--ink-d);padding:clamp(76px,9vw,124px) 0;text-align:center}
+.cta-band .eyebrow{color:var(--gold);margin-bottom:14px}
+.cta-band h2{font-family:var(--serif);font-size:clamp(32px,4.2vw,52px);font-weight:500;line-height:1.25;margin-bottom:18px}
+.cta-band p{color:var(--muted-d);max-width:30em;margin:0 auto 34px;font-size:16px}
+.cta-band .btn-row{justify-content:center}
+footer{background:#14100d;color:var(--muted-d);padding:32px 0 48px;font-size:13px;border-top:1px solid var(--line-d)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .hero-grid,.feat,.sec-head,.faq-grid{grid-template-columns:1fr}
+  .sec-head p{justify-self:start}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .why-grid,.plans{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .work-grid,.steps{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr;gap:14px}
+  .feat-media{grid-template-columns:1fr}.feat-media img.main{grid-column:span 1}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span>BEAUTY MOTION</span><span>PORTFOLIO</span></div></header>
-<main class="wrap">
-  <h1>Your shop,<br><em>in motion.</em></h1>
-  <p class="lead">입술문신, 피부관리, 네일, 속눈썹. 1인 뷰티샵을 위한 스토리형 모션 홈페이지입니다. 스크롤하면 시술 과정이 이야기처럼 펼쳐지고, 손님은 예약 전에 궁금한 것을 화면에서 먼저 확인합니다.</p>
-  <nav class="tabs"><a href="#standard">STANDARD</a><a href="#deluxe">DELUXE</a><a href="#premium">PREMIUM</a></nav>
-  <section class="tier" id="standard"><div class="th"><span>STANDARD · 원페이지 모션 랜딩</span><p>첫 화면에서 바로 해 보는 인터랙션 하나와 메뉴, 가격, 오시는 길, 예약 버튼을 담은 한 페이지.</p></div>
-  <div class="grid four">
-    <a class="card" href="lip-lite/"><div class="thumb" style="background-image:url(lip-lite/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">입술문신</span><h2>roa — Try your colour</h2><p>색을 누르면 입술에 바로 입혀져요.</p><div class="go">바로 보기 →</div></div></a>
-    <a class="card" href="skin-lite/"><div class="thumb" style="background-image:url(skin-lite/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">피부관리</span><h2>gyeol — Your skin</h2><p>피부 고민을 고르면 맞는 관리가 나와요.</p><div class="go">바로 보기 →</div></div></a>
-    <a class="card" href="nail-lite/"><div class="thumb" style="background-image:url(nail-lite/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">네일</span><h2>nua — Quote</h2><p>색과 옵션을 고르면 예상 금액이 보여요.</p><div class="go">바로 보기 →</div></div></a>
-    <a class="card" href="lash-lite/"><div class="thumb" style="background-image:url(lash-lite/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">속눈썹</span><h2>dear — Your curl</h2><p>컬과 길이를 고르면 미리 보여 줘요.</p><div class="go">바로 보기 →</div></div></a>
-  </div></section>
-  <section class="tier" id="deluxe"><div class="th"><span>DELUXE · 스토리형 모션 홈페이지</span><p>스크롤하면 시술 과정이 다섯 장면의 이야기로 펼쳐지고, 마지막에 손님이 직접 골라 보는 화면으로 끝나요.</p></div>
-  <div class="grid">
-    <a class="card" href="lip/"><div class="thumb" style="background-image:url(lip/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 입술문신</span><h2>roa — Lip Atelier</h2><p>색소 한 방울이 번지고 D·0부터 D·30까지 회복 과정을 지나 내 색을 입혀 봐요.</p><div class="go">스크롤해서 보기 →</div></div></a>
-    <a class="card" href="skin/"><div class="thumb" style="background-image:url(skin/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 피부관리</span><h2>gyeol — Skin Studio</h2><p>건조한 피부에 앰플 한 방울이 떨어져 촉촉하게 번져요.</p><div class="go">스크롤해서 보기 →</div></div></a>
-    <a class="card" href="nail/"><div class="thumb" style="background-image:url(nail/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 네일</span><h2>nua — Nail Studio</h2><p>맨 손톱에 젤이 채워지고, 디자인마다 화면 전체 색이 바뀌어요.</p><div class="go">스크롤해서 보기 →</div></div></a>
-    <a class="card" href="lash/"><div class="thumb" style="background-image:url(lash/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">STORY · 속눈썹</span><h2>dear — Lash Studio</h2><p>가는 모 한 올에서 감은 눈에 한 올씩 채워져 눈을 뜨기까지.</p><div class="go">스크롤해서 보기 →</div></div></a>
-  </div></section>
-  <section class="tier" id="premium"><div class="th"><span>PREMIUM · 스토리형 프리미엄</span><p>여섯 장면 스토리에 인터랙션 두 가지, 시술별 상세 안내까지. 개인 도메인 연결도 함께해요.</p></div>
-  <div class="grid">
-    <a class="card wide" href="lip-premium/"><div class="thumb" style="background-image:url(lip-premium/img/cover.jpg)"></div>
-      <div class="body"><span class="tag">PREMIUM · 입술문신</span><h2>roa — Lip Atelier, full</h2><p>라인을 먼저 그리는 장면이 더해진 6장면 스토리, 색 입혀 보기와 시술 전후 비교 슬라이더, 시술별 순서와 회복 안내.</p><div class="go">스크롤해서 보기 →</div></div></a>
-  </div></section>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo">BM<small>Beauty Motion Studio</small></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#work">실제 사례</a>
+      <a href="#why">왜 BM인가</a>
+      <a href="#pricing">가격 안내</a>
+      <a href="#process">진행 순서</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contact" class="pill">무료 시안 요청</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">BM · 1인 뷰티샵 전용 웹 스튜디오</span>
+      <h1>인스타 대신,<br><em>링크 하나</em>로<br>예약까지.</h1>
+      <p class="lead">입술문신·네일·속눈썹·피부관리 1인 뷰티샵의 시술, 전후 기록, 후기, 예약 버튼을 한 흐름에 담는 모션 홈페이지. 옆 휴대폰 화면에서 실제 매장 사이트를 직접 스크롤해 보세요.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn solid">내 샵 무료 시안 받기 →</a>
+        <a href="#work" class="btn ghost">업종별 사례 보기</a>
+      </div>
+      <div class="trust">
+        <div><b>0원</b><span>매달 나가는 유지비</span></div>
+        <div><b>100%</b><span>시안 확인 후 결정</span></div>
+        <div><b>129,000원~</b><span>한 번 제작으로 평생 사용</span></div>
+      </div>
+    </div>
+    <div class="stage-col">
+      <div class="phone"><iframe id="liveFrame" src="uniel/" title="BM 뷰티샵 홈페이지 실시간 미리보기"></iframe></div>
+      <div class="switcher" role="tablist" aria-label="미리보기 업종 선택">
+        <button type="button" role="tab" aria-selected="true" data-src="uniel/" data-cap="실제 운영 매장 · 부산 입술 디자인 '유니엘' (프리미엄 등급)">유니엘 (실제)</button>
+        <button type="button" role="tab" aria-selected="false" data-src="lip-lite/" data-cap="입술문신 한 페이지 시안 · 색을 눌러 입술에 바로 입혀보기">입술</button>
+        <button type="button" role="tab" aria-selected="false" data-src="nail-lite/" data-cap="네일샵 한 페이지 시안 · 디자인별 손톱 색과 시작 금액 확인">네일</button>
+        <button type="button" role="tab" aria-selected="false" data-src="lash-lite/" data-cap="속눈썹샵 한 페이지 시안 · 컬과 길이를 손님이 직접 선택">속눈썹</button>
+        <button type="button" role="tab" aria-selected="false" data-src="skin-lite/" data-cap="피부관리실 한 페이지 시안 · 피부 고민별 맞춤 관리 추천">피부</button>
+      </div>
+      <p class="stage-hint" id="stageCap">실제 운영 매장 · 부산 입술 디자인 '유니엘' (프리미엄 등급)</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">01 · Selected Work</span><h2>Portfolio<span>말보다 화면으로 보여드려요</span></h2></div>
+      <p>실제 운영 중인 매장에 만든 대표 사례와, 4대 뷰티 업종별 전용 모션 시안을 지금 바로 눌러서 확인해 보세요.</p>
+    </div>
+
+    <article class="feat">
+      <div class="feat-media">
+        <img class="main" src="sales/img/uniel-d1.jpg" alt="부산 입술 디자인 스튜디오 유니엘 첫 화면">
+        <img src="sales/img/uniel-d2.jpg" alt="유니엘 인터랙티브 시술 사진 전환">
+        <img src="sales/img/uniel-d3.jpg" alt="유니엘 5종 피그먼트 컬러 무드 탐색기">
+      </div>
+      <div class="feat-copy">
+        <span class="eyebrow">REAL CLIENT · PREMIUM 680,000원 등급</span>
+        <h3>부산 입술 디자인 스튜디오 ‘유니엘’</h3>
+        <p>인스타 하이라이트에 흩어져 있던 시술 사진·경과·후기·아카데미 안내를 링크 하나로 통합해, 손님이 직접 눌러보고 바로 카톡 상담까지 이어지도록 설계했습니다.</p>
+        <ul class="feat-list">
+          <li>스크롤에 반응하는 색 방울 모션 &amp; 2년 경과 비교</li>
+          <li>시술 항목별 대표 사진 실시간 전환</li>
+          <li>5종 피그먼트 컬러 무드 탐색기 &amp; 전후 비교 슬라이더</li>
+          <li>실제 카톡 후기 · 다크 에디토리얼 아카데미 · 방문 안내</li>
+        </ul>
+        <a href="uniel/" target="_blank" rel="noopener" class="btn solid">유니엘 사이트 직접 열어보기 →</a>
+      </div>
+    </article>
+
+    <div class="tier-bar">
+      <h3>4대 뷰티 업종별 시안</h3>
+      <div class="tier-toggle" role="group" aria-label="시안 등급 전환">
+        <button type="button" aria-pressed="true" data-mode="lite">한 페이지 (129,000원)</button>
+        <button type="button" aria-pressed="false" data-mode="story">스크롤 스토리 (480,000원)</button>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      <a class="wcard" data-lite="lip-lite/" data-story="lip/" href="lip-lite/" target="_blank" rel="noopener">
+        <img src="lip-lite/img/lip-macro.jpg" alt="입술문신·반영구 시안" loading="lazy">
+        <div class="wbody"><span class="wtag">LIP · 반영구</span><h4>입술 디자인</h4><p>손님이 원하는 컬러를 직접 눌러 입술에 입혀보고 상담을 신청하는 구조.</p><span class="wgo">시안 열어보기 →</span></div>
+      </a>
+      <a class="wcard" data-lite="nail-lite/" data-story="nail/" href="nail-lite/" target="_blank" rel="noopener">
+        <img src="nail-lite/img/nail-desk.jpg" alt="네일샵 시안" loading="lazy">
+        <div class="wbody"><span class="wtag">NAIL · 네일샵</span><h4>네일 스튜디오</h4><p>누드·프렌치·자석젤 디자인을 고르면 손톱 색과 시작 금액이 함께 표시.</p><span class="wgo">시안 열어보기 →</span></div>
+      </a>
+      <a class="wcard" data-lite="lash-lite/" data-story="lash/" href="lash-lite/" target="_blank" rel="noopener">
+        <img src="lash-lite/img/eye-lashed.jpg" alt="속눈썹샵 시안" loading="lazy">
+        <div class="wbody"><span class="wtag">LASH · 속눈썹</span><h4>속눈썹 · 브로우</h4><p>컬과 길이를 손님이 직접 선택해 보고 첫 방문 안내와 예약으로 연결.</p><span class="wgo">시안 열어보기 →</span></div>
+      </a>
+      <a class="wcard" data-lite="skin-lite/" data-story="skin/" href="skin-lite/" target="_blank" rel="noopener">
+        <img src="skin-lite/img/cheek-glow.jpg" alt="피부관리실 시안" loading="lazy">
+        <div class="wbody"><span class="wtag">SKIN · 피부관리</span><h4>에스테틱 · 스파</h4><p>피부 고민을 누르면 맞는 관리 프로그램과 가격표를 바로 보여주는 구조.</p><span class="wgo">시안 열어보기 →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">02 · Why BM</span><h2>Built for 1-person shops<span>1인 뷰티샵에 딱 맞게 설계합니다</span></h2></div>
+      <p>거창한 쇼핑몰 빌더는 매달 유지비만 나갑니다. 1인샵은 손님이 쉽게 보고 바로 예약하는 구조가 가장 중요합니다.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-num">0원</div><h3>매달 나가는 고정 유지비 없음</h3><p>이미 쓰시는 네이버 예약·카카오톡 채널을 버튼으로 연결하고 무료 호스팅으로 열어드려 임대형 빌더 구독료가 들지 않습니다.</p></div>
+      <div class="why-card"><div class="why-num">First</div><h3>시안을 먼저 보고 결정하세요</h3><p>샵 이름과 네이버 플레이스 주소만 주시면 샘플 화면을 먼저 만들어 보여드립니다. 마음에 안 드시면 거절하셔도 비용은 0원입니다.</p></div>
+      <div class="why-card"><div class="why-num">Mobile</div><h3>휴대폰 기준 완벽 점검 후 전달</h3><p>손님 대부분이 휴대폰으로 접속합니다. 아이폰 사파리·크롬, 모바일·PC에서 글자 넘침과 버튼 작동을 모두 검수해 넘겨드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">03 · Pricing</span><h2>Transparent<span>필요한 구성만 고르세요</span></h2></div>
+      <p>세 가지 구성 모두 월 유지비가 0원이며, 원본 파일과 무료 호스팅 연결까지 포함되어 있습니다.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="badge">가볍게 시작</span>
+        <h3>한 페이지</h3>
+        <div class="price">129,000원</div>
+        <div class="meta">작업 5일 · 수정 2회</div>
+        <ul>
+          <li>업종별 첫 화면 인터랙션</li>
+          <li>시술·가격표, 처음 오시는 분 안내, FAQ</li>
+          <li>위치 안내 &amp; 네이버 예약·카톡 버튼 연결</li>
+          <li>무료 호스팅 배포 (월 유지비 0원)</li>
+        </ul>
+        <a href="#contact" class="pbtn">무료 시안 요청</a>
+      </div>
+      <div class="plan">
+        <span class="badge">브랜드 스토리</span>
+        <h3>스크롤 스토리</h3>
+        <div class="price">480,000원</div>
+        <div class="meta">작업 7일 · 수정 3회</div>
+        <ul>
+          <li>한 페이지 구성 전부 포함</li>
+          <li>스크롤에 맞춰 이어지는 샵 스토리 장면</li>
+          <li>실제 매장 사진·시술 기록 맞춤 배치</li>
+          <li>브랜드 컬러·타이포그래피 단독 설계</li>
+        </ul>
+        <a href="#contact" class="pbtn">상담하기</a>
+      </div>
+      <div class="plan pick">
+        <span class="badge">유니엘 사례 등급</span>
+        <h3>프리미엄</h3>
+        <div class="price">680,000원</div>
+        <div class="meta">작업 10일 · 수정 5회</div>
+        <ul>
+          <li>모션 스토리 + 브랜드 철학 에디토리얼</li>
+          <li>시술 사진 실시간 전환 &amp; 컬러 무드 탐색기</li>
+          <li>전후 비교 슬라이더 &amp; 실제 카톡 후기 섹션</li>
+          <li>아카데미·수강 안내 포함 풀 커스텀 구성</li>
+        </ul>
+        <a href="#contact" class="pbtn">프리미엄 상담하기</a>
+      </div>
+    </div>
+    <p class="fine">※ 개인 도메인(.com / .kr 등)을 원하시는 경우 도메인만 직접 구매하시면 무료로 연결해 드립니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">04 · Process</span><h2>How it works<span>복잡한 기획서 없이 시작해요</span></h2></div>
+      <p>샵 이름만 알려주시면 첫 시안부터 공개 배포까지 BM이 순서대로 안내해 드립니다.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>샵 이름 전달</h3><p>인스타 DM이나 크몽으로 샵 이름과 플레이스·인스타 주소를 보내주세요.</p></li>
+      <li><h3>무료 시안 확인</h3><p>원장님 샵 정보로 만든 샘플 링크를 보내드리니 휴대폰으로 직접 눌러보세요.</p></li>
+      <li><h3>실제 사진 반영</h3><p>마음에 드시면 실제 시술 사진과 원하시는 문구·예약 링크로 교체합니다.</p></li>
+      <li><h3>검수 후 공개</h3><p>아이폰·안드로이드·PC 검수를 마친 뒤 월 유지비 0원 링크를 넘겨드립니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">05 · FAQ</span>
+      <h2 style="font-family:var(--disp);font-style:italic;font-weight:400;font-size:clamp(42px,5vw,68px);line-height:1;margin:10px 0 16px">Questions</h2>
+      <p style="color:var(--muted-l);max-width:24em">원장님들이 가장 자주 물어보시는 질문만 모았습니다.</p>
+    </div>
+    <div class="faq-list">
+      <details open><summary>사진이 아직 많지 않아도 만들 수 있나요?</summary><p>네. 지금 가지고 계신 사진 몇 장이나 플레이스 정보로 먼저 만들어 드리고, 나중에 좋은 사진이 생기면 그 부분만 교체해 드립니다.</p></details>
+      <details><summary>인스타그램과 네이버 플레이스만 있으면 안 되나요?</summary><p>인스타는 정보가 흩어져 있고, 플레이스는 아래에 경쟁 샵이 함께 뜹니다. 프로필과 플레이스에 전용 홈페이지 링크를 하나 걸어두면 경쟁자 없이 우리 샵의 강점과 예약까지 한 번에 안내할 수 있습니다.</p></details>
+      <details><summary>정말 매달 유지비가 0원인가요?</summary><p>네. 정적 HTML 기반 무료 호스팅으로 세팅해 드리기 때문에 임대형 빌더처럼 매달 2~3만원씩 빠져나가는 고정비가 없습니다.</p></details>
+      <details><summary>예약 결제 시스템을 따로 붙일 수 있나요?</summary><p>1인샵은 손님에게 가장 익숙한 네이버 예약, 카카오톡 채널, 네이버 톡톡 버튼으로 바로 연결하는 편이 예약 전환율이 훨씬 높고 유지비도 들지 않습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">FREE SAMPLE FIRST</span>
+    <h2>샵 이름만 보내주세요.<br>샘플부터 만들어 보여드립니다.</h2>
+    <p>휴대폰으로 직접 스크롤해 보시고 마음에 들 때만 진행하세요. 편하신 채널로 바로 문의하실 수 있습니다.</p>
+    <div class="btn-row">
+      <a href="https://ig.me/m/hanjang_gage" target="_blank" rel="noopener" class="btn solid">인스타그램 DM 문의 →</a>
+      <a href="https://kmong.com/gig/902941" target="_blank" rel="noopener" class="btn ghost">크몽에서 안전결제 보기</a>
+      <a href="https://blog.naver.com/bm_hompage" target="_blank" rel="noopener" class="btn ghost">BM 네이버 블로그</a>
+    </div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">모든 매장은 포트폴리오용 가상 매장입니다. 이미지는 AI로 제작했습니다.</div></footer>
+
+<footer>
+  <div class="wrap">
+    <span>BM Studio · 1인 뷰티샵 모션 홈페이지 제작</span>
+    <span>‘유니엘’은 실제 매장 제작 사례이며, 4대 업종 시안은 데모용 가상 매장입니다.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var frame = document.getElementById('liveFrame');
+  var cap = document.getElementById('stageCap');
+  document.querySelectorAll('.switcher button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.switcher button').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+      frame.src = b.dataset.src;
+      cap.textContent = b.dataset.cap;
+    });
+  });
+  document.querySelectorAll('.tier-toggle button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var mode = b.dataset.mode;
+      document.querySelectorAll('.tier-toggle button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('.wcard').forEach(function(c){ c.href = c.dataset[mode]; });
+    });
+  });
+})();
+</script>
 </body>
 </html>
