@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BM · 손님이 직접 만져 보는 뷰티샵 홈페이지</title>
-<meta name="description" content="1인 뷰티샵을 위한 홈페이지를 만들어요. 손님이 첫 화면에서 색을 입혀 보고, 전후를 비교하고, 바로 상담까지. 샵 이름만 보내 주시면 시안을 무료로 먼저 보내 드려요.">
+<meta name="description" content="1인 뷰티샵을 위한 홈페이지를 만들어요. 손님이 첫 화면에서 색을 입혀 보고, 전후를 비교하고, 바로 상담까지. 샵 이름만 보내 주시면 시안을 무료로 먼저 보내 드려요. 시안 보고 결정, 불만족 시 100% 환불.">
 <meta property="og:title" content="BM · 손님이 직접 만져 보는 뷰티샵 홈페이지">
-<meta property="og:description" content="첫 화면에서 색을 입혀 보고, 전후를 비교하고, 바로 상담까지. 시안까지 무료.">
+<meta property="og:description" content="시안 보고 결정하세요. 마음에 안 들면 100% 환불. 시안은 무료.">
 <meta property="og:image" content="https://yusoomin0126-wq.github.io/beauty-motion-home/demo/home/demo/lip-macro.jpg">
 <meta name="theme-color" content="#7d1a28">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -43,6 +43,10 @@ h2{font-size:clamp(30px,7.4vw,52px)}
 .hero-grid{display:grid;gap:32px}
 .hero h1{font-size:clamp(40px,11.4vw,84px);line-height:1.07}
 .hero h1 span{display:block}
+.hero .refund{font-size:clamp(22px,5.6vw,32px);font-weight:800;margin-top:18px;line-height:1.3}
+.promise{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.promise li{font-size:15px;font-weight:700;padding:7px 14px 7px 12px;border-radius:99px;border:1.5px solid var(--hero-mu);display:inline-flex;align-items:center;gap:6px}
+.promise li::before{content:"";width:12px;height:7px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
 .hero .sub{font-size:18px;color:var(--hero-mu);margin-top:18px;max-width:25em}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:12px;font-weight:750;font-size:17px;text-decoration:none;border:1.5px solid currentColor}
@@ -174,8 +178,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
 <main id="top">
 <section class="hero" aria-labelledby="h1"><div class="w hero-grid">
   <div>
-    <h1 id="h1"><span>손님이 첫 화면에서</span><span>직접 만져 보는</span><span>홈페이지.</span></h1>
-    <p class="sub">1인 뷰티샵 홈페이지를 만드는 BM이에요. 아래 화면을 눌러 보세요. 색을 입혀 보고 전후를 밀어 보는 이 첫 화면이 BM이 만드는 홈페이지예요.</p>
+    <h1 id="h1"><span>시안 보고</span><span>결정하세요.</span></h1>
+    <p class="refund">마음에 안 들면 100% 환불해 드려요.</p>
+    <ul class="promise"><li>시안은 무료</li><li>시안 보고 결정</li><li>매달 드는 비용 0원</li></ul>
+    <p class="sub">1인 뷰티샵 홈페이지를 만드는 BM이에요. 체험 화면을 직접 눌러 보세요. 손님이 색을 입혀 보고 전후를 밀어 보는 첫 화면, 원장님 샵 사진으로 이렇게 만들어 드려요.</p>
     <div class="acts">
       <a class="btn pri" href="https://open.kakao.com/o/s31sB30i">샵 이름 보내고 시안 받기</a>
       <a class="btn" href="#work">실제 작업 보기</a>
@@ -280,7 +286,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
       <ul><li><span>첫 화면 모션 연출</span><span>포함</span></li><li><span>수정</span><span>5회</span></li><li><span>작업 기간</span><span>자료 받고 7일</span></li></ul>
     </div>
   </div>
-  <p class="after-note">결제는 시작할 때 절반, 완성 후 절반이에요. 오픈 뒤 한 달 동안 오류 수정과 메뉴·가격 같은 간단한 수정은 무료로 해 드려요.</p>
+  <p class="after-note"><b>불만족 시 100% 환불.</b> 완성본을 받고 7일 안에 마음에 안 든다고 말씀 주시면 내신 금액을 전부 돌려드려요. 결제는 시작할 때 절반, 완성 후 절반이에요. 오픈 뒤 한 달 동안 오류 수정과 메뉴·가격 같은 간단한 수정은 무료로 해 드려요.</p>
 </div></section>
 
 <section class="steps w" id="steps" aria-labelledby="h-steps">
@@ -291,9 +297,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
   </ol>
   <p class="freeline">여기까지 무료</p>
   <ol class="sl b" start="3">
-    <li><h3>결정하고 시작</h3><p>마음에 드시면 제작비 절반을 내고 시작해요. 안 하셔도 괜찮아요.</p></li>
+    <li><h3>시안 보고 결정</h3><p>마음에 드시면 제작비 절반을 내고 시작해요. 안 하셔도 괜찮아요.</p></li>
     <li><h3>제작</h3><p>사진과 문구를 받은 날부터 5일 안에 완성본을 보내 드려요.</p></li>
-    <li><h3>수정하고 오픈</h3><p>폰으로 보시면서 고칠 곳을 알려 주시면 반영하고, 도메인 연결과 검색 등록까지 마쳐요.</p></li>
+    <li><h3>수정하고 오픈</h3><p>폰으로 보시면서 고칠 곳을 알려 주시면 반영하고, 도메인 연결과 검색 등록까지 마쳐요. 완성본이 마음에 안 들면 7일 안에 100% 환불해 드려요.</p></li>
   </ol>
 </section>
 
@@ -301,6 +307,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
   <h2 id="h-faq">자주 묻는 것</h2>
   <details><summary>제작비 말고 더 드는 돈이 있나요?</summary><p>없어요. 호스팅은 무료라 매달 내는 비용이 없어요. 나만의 주소(도메인)를 원하시면 도메인 구입비(보통 1년에 2만 원 안팎)만 직접 내시면 돼요.</p></details>
   <details><summary>시안만 받고 안 해도 되나요?</summary><p>네, 괜찮아요. 시안까지는 비용이 없고, 안 하시겠다고 하면 더 연락드리지 않아요.</p></details>
+  <details><summary>마음에 안 들면 정말 환불되나요?</summary><p>네. 완성본을 받고 7일 안에 말씀 주시면 이유를 묻지 않고 내신 금액 전부를 돌려드려요. 시작 전에는 시안만 보고 결정하시면 되니, 마음에 안 드시면 그때는 아예 돈이 들지 않아요.</p></details>
   <details><summary>위 화면처럼 우리 샵도 만져 볼 수 있게 되나요?</summary><p>네. 입술은 색 입혀 보기, 속눈썹·피부는 전후 비교, 네일은 디자인 바꿔 보기처럼 업종에 맞는 체험을 원장님 사진으로 만들어요.</p></details>
   <details><summary>사진이 많지 않아도 만들 수 있나요?</summary><p>네. 인스타와 플레이스에 올리신 사진으로 먼저 구성하고, 부족한 부분은 글과 디자인으로 채워요. 사진이 더 생기면 바꿔 넣을 수 있어요.</p></details>
   <details><summary>나중에 가격이나 메뉴를 바꾸고 싶으면요?</summary><p>오픈 후 한 달 동안은 무료로 바꿔 드려요. 그 뒤에도 카톡으로 말씀 주시면 간단한 수정은 저렴하게 해 드려요.</p></details>
@@ -309,8 +316,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
 </main>
 
 <section class="end" aria-labelledby="h-end"><div class="w">
-  <h2 id="h-end">샵 이름만 보내 주세요.</h2>
-  <p>원장님 샵 정보로 시안을 먼저 만들어 보내 드릴게요.</p>
+  <h2 id="h-end">시안 보고 결정하세요.</h2>
+  <p>샵 이름만 보내 주시면 시안을 무료로 먼저 만들어 드려요. 완성본이 마음에 안 들면 100% 환불해 드려요.</p>
   <div class="acts">
     <a class="btn pri" href="https://open.kakao.com/o/s31sB30i">카카오톡으로 시안 받기</a>
     <a class="btn" href="https://ig.me/m/hanjang_gage">인스타로 문의</a>
