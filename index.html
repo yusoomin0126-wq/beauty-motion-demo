@@ -154,7 +154,43 @@ h2{font-size:clamp(30px,7.4vw,52px)}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:3px}
 .pane input:focus-visible~.handle::after{outline:3px solid #f0a500;outline-offset:3px}
 
+/* load motion: lines rise out of masks, then lip colour is painted left to right */
+.hero h1 span{overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 i{font-style:normal;display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 span+span i{animation-delay:.12s}
+.hero .refund,.promise,.hero .sub,.hero .acts{animation:fade .8s .45s cubic-bezier(.2,.8,.2,1) both}
+.demo{animation:fade 1s .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(105%)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+.tint{clip-path:inset(0 0 0 0)}
+.tint.paint{animation:paint 1.1s cubic-bezier(.6,.05,.25,1) both}
+@keyframes paint{from{clip-path:inset(0 100% 0 0)}}
+
+/* scroll scene: headline splits apart, phone grows and scrolls through a real build */
+.scene{height:320vh;background:var(--ink);color:var(--paper);position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.split{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:clamp(44px,13vw,150px);line-height:1.02;letter-spacing:-.05em;pointer-events:none;z-index:2;transform:translateY(calc(var(--p,0) * -38svh)) scale(calc(1 - var(--p,0) * .5));will-change:transform}
+.split span{display:block}
+.phone{position:relative;z-index:1;margin-top:2svh;width:min(60vw,23svh);aspect-ratio:390/844;border-radius:38px;padding:9px;background:#2a2321;box-shadow:0 0 0 1.5px #4a3f3b,0 40px 80px rgba(0,0,0,.5);transform:scale(calc(.55 + var(--g,0) * .45));opacity:calc(var(--g,0) * 1.4);will-change:transform}
+.screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#f6efe9}
+.screen img{width:100%;transform:translateY(calc(var(--s,0) * -83.3%));will-change:transform}
+.cap{position:absolute;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:3;text-align:center;padding-inline:20px;opacity:var(--g,0)}
+.who{font-size:14px;color:#bfb2ab}
+.caps{list-style:none;position:relative;height:1.6em;margin-top:4px;font-size:17px;font-weight:700}
+.caps li{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.caps li.on{opacity:1;transform:none}
+.note{display:none}
+.end .mark{display:block;width:min(100%,640px);margin-top:72px;overflow:visible;fill:color-mix(in srgb,var(--hero-ink) 14%,transparent);font:900 48px "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.06em;transform:translateY(calc((1 - var(--m,1)) * 30%));user-select:none}
+
+/* price panel rises over the previous section with a rounded edge */
+.price{border-radius:32px 32px 0 0;transform:translateY(calc((1 - var(--r,1)) * 60px)) scale(calc(.96 + var(--r,1) * .04));transform-origin:50% 0}
+
 @media (min-width:900px){
+  .split{flex-direction:row;gap:.3em;transform:translateY(calc(var(--p,0) * -38svh)) scale(calc(1 - var(--p,0) * .62))}
+  .phone{width:min(26vw,330px,29svh);margin-top:7svh}
+  .cap{left:auto;right:max(40px,calc(50vw - 560px));bottom:auto;top:50%;width:300px;text-align:left;transform:translateY(-50%)}
+  .caps{height:3.4em;font-size:22px;line-height:1.35}
+  .note{display:block;margin-top:18px;color:#bfb2ab;font-size:16px}
   .nav{display:flex}
   .hero{padding:136px 0 96px}
   .hero-grid{grid-template-columns:.92fr 1.08fr;align-items:center;gap:56px}
@@ -165,7 +201,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
   .bar{display:none}
   .end{padding-bottom:88px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}
+  .scene{height:auto}.stage{position:static;height:auto;padding:80px 0 120px;gap:28px}
+  .split{position:static;transform:none}.split span{transform:none!important}
+  .phone{transform:none;opacity:1}.cap{position:static;opacity:1;transform:none}.price{transform:none}.mark{transform:none}}
 </style>
 </head>
 <body data-mode="lip">
@@ -178,7 +217,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
 <main id="top">
 <section class="hero" aria-labelledby="h1"><div class="w hero-grid">
   <div>
-    <h1 id="h1"><span>시안 보고</span><span>결정하세요.</span></h1>
+    <h1 id="h1"><span><i>시안 보고</i></span><span><i>결정하세요.</i></span></h1>
     <p class="refund">마음에 안 들면 100% 환불해 드려요.</p>
     <ul class="promise"><li>시안은 무료</li><li>시안 보고 결정</li><li>매달 드는 비용 0원</li></ul>
     <p class="sub">1인 뷰티샵 홈페이지를 만드는 BM이에요. 체험 화면을 직접 눌러 보세요. 손님이 색을 입혀 보고 전후를 밀어 보는 첫 화면, 원장님 샵 사진으로 이렇게 만들어 드려요.</p>
@@ -220,6 +259,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
     <p class="disc">시연용 이미지예요. 실제 홈페이지는 원장님 샵 사진과 메뉴로 만들어요.</p>
   </div>
 </div></section>
+
+<section class="scene" id="scene" aria-labelledby="h-scene">
+  <div class="stage">
+    <h2 id="h-scene" class="split"><span class="l">시안 보고</span><span class="r">결정하세요.</span></h2>
+    <div class="phone" aria-hidden="true"><div class="screen"><img src="home/demo/uniel-tall.jpg" alt="" loading="lazy" id="tall"></div></div>
+    <div class="cap">
+      <p class="who">실제 작업 · 부산 유니엘</p>
+      <ol class="caps" id="caps"><li class="on">첫 화면에서 색 한 방울이 입술을 바꿔요</li><li>색이 번지면 시술 후 입술이 나타나요</li><li>실제 전후 기록을 넘겨 봐요</li><li>메뉴와 가격을 한눈에</li><li>카톡으로 받은 실제 후기</li><li>오시는 길과 상담 버튼</li></ol>
+      <p class="note">원장님 샵도 이렇게, 시안을 먼저 보내 드려요.</p>
+    </div>
+  </div>
+</section>
 
 <section class="qs w" aria-labelledby="h-qs">
   <h2 id="h-qs">손님이 DM으로 묻기 전에<br>홈페이지가 답해요.</h2>
@@ -322,6 +373,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f0
     <a class="btn pri" href="https://open.kakao.com/o/s31sB30i">카카오톡으로 시안 받기</a>
     <a class="btn" href="https://ig.me/m/hanjang_gage">인스타로 문의</a>
   </div>
+  <svg class="mark" aria-hidden="true" viewBox="0 0 100 40"><text x="-2" y="36" textLength="102" lengthAdjust="spacingAndGlyphs">BM</text></svg>
   <div class="foot"><span>BM · 1인 뷰티샵 홈페이지</span></div>
 </div></section>
 
@@ -342,11 +394,13 @@ function render(m){const d=MODES[m];
   ctrl.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
     ctrl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const it=d.items[+b.dataset.i];name.textContent=it[0];
-    if(m==='lip')tint.style.setProperty('--lip',it[1]);
+    if(m==='lip')paint(it[1]);
     else nails.forEach((n,k)=>setTimeout(()=>{n.classList.add('swap');setTimeout(()=>{n.src='home/demo/'+it[2]+'.png';n.classList.remove('swap')},160)},k*70));
   }));
   if(m==='lip')tint.style.setProperty('--lip',d.items[0][1]);
 }
+function paint(c){const old=tint;const n=old.cloneNode();n.removeAttribute('id');n.style.setProperty('--lip',c);n.classList.add('paint');old.after(n);
+  n.addEventListener('animationend',()=>{old.style.setProperty('--lip',c);n.remove()},{once:true});if(matchMedia('(prefers-reduced-motion: reduce)').matches){old.style.setProperty('--lip',c);n.remove()}}
 function setMode(m){body.dataset.mode=m;meta.content=MODES[m].theme;
   document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.mode===m;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+m));render(m)}
@@ -356,8 +410,19 @@ tabs.forEach((b,i)=>{b.addEventListener('click',()=>setMode(b.dataset.mode));
 document.querySelectorAll('.pane input[type=range]').forEach(r=>{const p=r.closest('.pane'),f=()=>p.style.setProperty('--x',r.value+'%');r.addEventListener('input',f);f()});
 setMode('lip');
 const hd=document.getElementById('hd'),bar=document.getElementById('bar'),hero=document.querySelector('.hero');
-function onScroll(){const h=hero.offsetHeight;hd.classList.toggle('on',scrollY>h-64);bar.classList.toggle('on',scrollY>h*.7)}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const scene=document.getElementById('scene'),caps=[...document.querySelectorAll('#caps li')],price=document.getElementById('price'),mark=document.querySelector('.mark'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const clamp=v=>Math.max(0,Math.min(1,v));let ticking=false,cur=-1;
+function frame(){ticking=false;const vh=innerHeight,h=hero.offsetHeight;
+  hd.classList.toggle('on',scrollY>h-64);bar.classList.toggle('on',scrollY>h*.7);
+  if(still.matches)return;
+  const r=scene.getBoundingClientRect(),run=r.height-vh,t=clamp(-r.top/run);
+  scene.style.setProperty('--p',clamp(t/.22).toFixed(4));scene.style.setProperty('--g',clamp((t-.04)/.2).toFixed(4));
+  const s=clamp((t-.24)/.72);scene.style.setProperty('--s',s.toFixed(4));
+  const k=Math.min(caps.length-1,Math.floor(s*caps.length*.999));if(k!==cur){caps.forEach((c,i)=>c.classList.toggle('on',i===k));cur=k}
+  const pr=price.getBoundingClientRect();price.style.setProperty('--r',clamp((vh-pr.top)/(vh*.6)).toFixed(4));
+  const mr=mark.getBoundingClientRect();mark.style.setProperty('--m',clamp((vh-mr.top)/(vh*.8)).toFixed(4));}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
+addEventListener('load',()=>{if(!still.matches){tint.classList.add('paint');tint.addEventListener('animationend',()=>tint.classList.remove('paint'),{once:true})}});
 </script>
 </body>
 </html>
