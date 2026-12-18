@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BM · 1인 뷰티샵 홈페이지</title>
+<meta name="description" content="손님이 DM으로 묻던 가격, 위치, 예약 방법, 시술 전후를 홈페이지 한 페이지에 모아 드려요. 샵 이름만 보내 주시면 무료 시안을 먼저 보내 드려요.">
+<meta property="og:title" content="BM · 1인 뷰티샵 홈페이지">
+<meta property="og:description" content="손님이 DM으로 묻던 걸, 홈페이지가 먼저 답해요. 시안까지 무료.">
+<meta property="og:image" content="https://yusoomin0126-wq.github.io/beauty-motion-demo/home/q-hero2.jpg">
+<meta name="theme-color" content="#8f1d2c">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --rouge:#8f1d2c;--rouge-deep:#6e1320;--on-rouge:#fbeff0;--on-rouge-mu:#e6c3c8;
+  --paper:#f8f4f2;--card:#fffdfc;--ink:#1f1416;--mu:#665559;--ln:#e6dcd9;
+  --bubble:#ffffff;--bubble-ink:#1f1416;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 'Pretendard Variable',Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.005em}
+a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.18;font-weight:800}
+h2{font-size:clamp(30px,7.4vw,50px)}
+.lead{color:var(--mu);font-size:18px;max-width:34em;margin-top:14px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;color:var(--on-rouge);border-bottom:1px solid transparent}
+.hd.on{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);color:var(--ink);border-color:var(--ln)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.logo b{font-size:24px;font-weight:850;letter-spacing:-.06em}
+.logo span{font-size:14px}
+.hd .cta{font-size:15px;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:99px;background:var(--on-rouge);color:var(--rouge);min-height:44px;display:inline-flex;align-items:center}
+.hd.on .cta{background:var(--rouge);color:var(--on-rouge)}
+
+/* hero */
+.hero{background:var(--rouge);color:var(--on-rouge);position:relative;overflow:clip}
+.hero-in{display:grid;gap:44px;padding-top:104px;padding-bottom:72px}
+.kicker{font-size:15px;color:var(--on-rouge-mu)}
+.hero h1{font-size:clamp(44px,13vw,80px);line-height:1.07;margin-top:14px}
+.hero h1 .ln{display:block}
+.hero p.sub{font-size:19px;color:var(--on-rouge-mu);margin-top:20px;max-width:26em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:12px;font-weight:750;font-size:17px;text-decoration:none;border:1.5px solid currentColor}
+.btn.pri{background:var(--on-rouge);color:var(--rouge);border-color:var(--on-rouge)}
+.hero .note{font-size:15px;color:var(--on-rouge-mu);margin-top:14px}
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0 0}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:390/800;border-radius:42px;background:#120b0c;padding:11px;box-shadow:0 30px 60px rgba(40,0,8,.45),0 0 0 1px rgba(255,255,255,.08) inset;z-index:2}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#f3efe9}
+.screen iframe{position:absolute;top:0;left:0;width:390px;height:800px;border:0;transform-origin:0 0}
+.screen .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.cap{text-align:center;font-size:14px;color:var(--on-rouge-mu);margin-top:16px}
+.bub{position:absolute;z-index:3;background:var(--bubble);color:var(--bubble-ink);font-size:15px;font-weight:650;padding:10px 14px;border-radius:18px 18px 18px 6px;box-shadow:0 10px 24px rgba(40,0,8,.28);white-space:nowrap;will-change:transform,opacity}
+.bub small{display:block;font-size:11px;font-weight:500;color:#6a5b5e;margin-bottom:1px}
+.bub.r{border-radius:18px 18px 6px 18px}
+.b1{left:calc(50% - min(300px,78vw)/2 - 18px);top:8%}
+.b2{right:calc(50% - min(300px,78vw)/2 - 26px);top:24%}
+.b3{left:calc(50% - min(300px,78vw)/2 - 30px);top:52%}
+.b4{right:calc(50% - min(300px,78vw)/2 - 14px);top:72%}
+
+/* questions */
+.qs{padding-block:96px 40px}
+.qgrid{display:grid;gap:56px;margin-top:48px}
+.qrow{display:grid;gap:18px;align-items:start}
+.qb{justify-self:start;background:var(--card);border:1px solid var(--ln);font-size:19px;font-weight:700;padding:12px 18px;border-radius:20px 20px 20px 6px}
+.qa{position:relative}
+.qa img{width:100%;max-width:320px;aspect-ratio:390/844;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--ln);box-shadow:0 18px 40px rgba(60,20,28,.12);background:#eee}
+.qa p{font-size:16px;color:var(--mu);margin-top:14px;max-width:22em}
+.qa p b{color:var(--ink);font-weight:700}
+
+/* how */
+.how{padding:96px 0}
+.princ{display:grid;gap:0;margin-top:40px;border-top:1.5px solid var(--ink)}
+.princ div{padding:26px 0;border-bottom:1px solid var(--ln)}
+.princ h3{font-size:24px}
+.princ p{color:var(--mu);margin-top:8px;max-width:34em}
+
+/* price */
+.price{padding:96px 0;background:var(--card);border-block:1px solid var(--ln)}
+.plans{display:grid;gap:18px;margin-top:40px}
+.plan{border:1.5px solid var(--ink);border-radius:var(--r);padding:28px 24px;background:var(--paper)}
+.plan.alt{border-color:var(--ln);background:var(--card)}
+.plan h3{font-size:20px}
+.amt{font-size:clamp(46px,12vw,64px);font-weight:850;letter-spacing:-.05em;line-height:1.05;margin-top:10px;font-variant-numeric:tabular-nums}
+.amt small{font-size:22px;font-weight:700;margin-left:2px}
+.deal{display:inline-block;margin-top:10px;font-size:16px;font-weight:700;color:var(--rouge);background:color-mix(in srgb,var(--rouge) 9%,transparent);padding:6px 12px;border-radius:8px}
+.plan ul{list-style:none;margin-top:22px;border-top:1px solid var(--ln)}
+.plan li{padding:11px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.plan li span:last-child{color:var(--mu);text-align:right}
+.zero{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;font-weight:750}
+.zero b{font-size:28px;letter-spacing:-.04em}
+.after{color:var(--mu);font-size:16px;margin-top:22px;max-width:40em}
+
+/* steps */
+.steps{padding-block:96px}
+.sl{list-style:none;margin-top:40px;counter-reset:s}
+.sl li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:20px 0;border-bottom:1px solid var(--ln)}
+.sl li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:800}
+.sl li.free::before{background:var(--rouge);border-color:var(--rouge);color:var(--on-rouge)}
+.sl h3{font-size:20px;align-self:center}
+.sl p{color:var(--mu);font-size:16px}
+.freeline{display:flex;align-items:center;gap:10px;margin:2px 0;color:var(--rouge);font-weight:700;font-size:15px}
+.freeline::before,.freeline::after{content:"";flex:1;border-top:1.5px dashed var(--rouge)}
+
+/* faq */
+.faq{padding-block:40px 96px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq details:first-of-type{border-top:1.5px solid var(--ink);margin-top:36px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-size:18px;font-weight:700;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{color:var(--mu);padding:0 0 22px;max-width:40em}
+
+/* end */
+.end{background:var(--rouge);color:var(--on-rouge);padding:88px 0 calc(110px + env(safe-area-inset-bottom))}
+.end h2{font-size:clamp(34px,9vw,60px)}
+.end p{color:var(--on-rouge-mu);font-size:19px;margin-top:14px}
+.foot{margin-top:64px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:var(--on-rouge-mu);display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{color:var(--on-rouge)}
+
+/* sticky bar (mobile) */
+.bar{position:fixed;inset:auto 0 0;z-index:40;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;font-weight:750;text-decoration:none;border:1.5px solid var(--ink)}
+.bar a.pri{flex:1.7;background:var(--rouge);border-color:var(--rouge);color:var(--on-rouge)}
+
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:3px;border-radius:6px}
+
+@media (min-width:880px){
+  .hero-in{grid-template-columns:1.15fr .85fr;align-items:center;padding-top:132px;padding-bottom:96px}
+  .qgrid{grid-template-columns:1fr 1fr;gap:72px 56px}
+  .qrow:nth-child(even){margin-top:120px}
+  .princ{grid-template-columns:1fr 1fr;column-gap:56px}
+  .plans{grid-template-columns:1.3fr 1fr;align-items:start}
+  .bar{display:none}
+  .end{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bub{animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+  .b1{animation-delay:.5s}.b2{animation-delay:1.1s}.b3{animation-delay:1.7s}.b4{animation-delay:2.3s}
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd"><div class="w">
+  <a class="logo" href="#top"><b>BM</b><span>1인 뷰티샵 홈페이지</span></a>
+  <a class="cta" href="https://open.kakao.com/o/s31sB30i">무료 시안 받기</a>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="w hero-in">
+    <div>
+      <p class="kicker">네일 · 속눈썹 · 반영구 · 피부관리 1인 샵</p>
+      <h1 id="h1"><span class="ln">손님이 DM으로</span><span class="ln">묻던 걸,</span><span class="ln">홈페이지가</span><span class="ln">먼저 답해요.</span></h1>
+      <p class="sub">가격, 위치, 예약 방법, 시술 전후. 인스타 곳곳에 흩어진 답을 링크 하나에 모아 드려요.</p>
+      <div class="acts">
+        <a class="btn pri" href="https://open.kakao.com/o/s31sB30i">샵 이름 보내고 시안 받기</a>
+        <a class="btn" href="https://ig.me/m/hanjang_gage">인스타로 문의</a>
+      </div>
+      <p class="note">시안을 보고 정하셔도 돼요. 시안까지는 비용이 없어요.</p>
+    </div>
+    <div>
+      <div class="stage" id="stage">
+        <div class="phone"><div class="screen" id="screen">
+          <img class="ph" src="q-hero.jpg" alt="유니엘 홈페이지 첫 화면">
+          <iframe id="live" title="유니엘 홈페이지 (실제 운영 중)" loading="lazy" data-src="https://yusoomin0126-wq.github.io/beauty-motion-demo/uniel/"></iframe>
+        </div></div>
+        <div class="bub b1"><small>손님</small>가격이 얼마예요?</div>
+        <div class="bub r b2"><small>손님</small>전후 사진 있어요?</div>
+        <div class="bub b3"><small>손님</small>주차 돼요?</div>
+        <div class="bub r b4"><small>손님</small>예약은 어떻게 해요?</div>
+      </div>
+      <p class="cap">부산 입술 반영구 샵 유니엘 · 실제 운영 중인 홈페이지예요. 화면 안을 스크롤해 보세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="qs w" aria-labelledby="h-qs">
+  <h2 id="h-qs">자주 오는 질문마다,<br>답하는 자리를 만들어요.</h2>
+  <p class="lead">원장님이 DM으로 매번 하던 대답을 손님이 찾아보는 순서대로 배치해요. 아래는 유니엘 홈페이지의 실제 화면이에요.</p>
+  <div class="qgrid">
+    <div class="qrow"><p class="qb">가격이 얼마예요?</p><div class="qa"><img src="q-price.jpg" alt="유니엘 시술 안내 화면" loading="lazy"><p><b>시술 안내.</b> 시술마다 사진, 설명, 어떤 분께 맞는지를 한 화면에 보여 줘요. 가격이 정해진 메뉴는 금액까지 적어요.</p></div></div>
+    <div class="qrow"><p class="qb">전후 사진 볼 수 있어요?</p><div class="qa"><img src="q-ba.jpg" alt="유니엘 시술 전후 비교 화면" loading="lazy"><p><b>전후 기록.</b> 손잡이를 밀어서 손님이 직접 비교해요. 인스타 게시물 수백 개를 뒤질 필요가 없어요.</p></div></div>
+    <div class="qrow"><p class="qb">다녀온 분들은 어땠대요?</p><div class="qa"><img src="q-review.jpg" alt="유니엘 후기 화면" loading="lazy"><p><b>후기.</b> 카톡이나 리뷰로 받은 실제 후기를 읽기 좋게 옮겨요. 지어낸 후기는 넣지 않아요.</p></div></div>
+    <div class="qrow"><p class="qb">어디로 가면 돼요?</p><div class="qa"><img src="q-visit.jpg" alt="유니엘 오시는 길 화면" loading="lazy"><p><b>오시는 길.</b> 주소, 지도, 카카오톡 상담 버튼까지. 어디를 읽고 있든 상담 버튼은 화면 아래에 붙어 있어요.</p></div></div>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="h-how"><div class="w">
+  <h2 id="h-how">템플릿에 이름만 바꿔 넣지 않아요.</h2>
+  <p class="lead">샵의 플레이스, 인스타, 리뷰를 먼저 읽고 그 샵의 손님이 궁금해할 순서로 설계해요.</p>
+  <div class="princ">
+    <div><h3>실제 정보만 써요</h3><p>올려 두신 메뉴, 가격, 사진, 후기로만 만들어요. 없는 이벤트나 시술 효과를 장담하는 문구는 쓰지 않아요.</p></div>
+    <div><h3>휴대폰에서 먼저 봐요</h3><p>손님 대부분이 인스타 프로필 링크로 들어와요. 폰 화면을 먼저 만들고 PC까지 맞춘 뒤, 크롬과 사파리에서 모두 점검해요.</p></div>
+    <div><h3>상담 버튼은 늘 손 닿는 곳에</h3><p>카카오톡 상담이나 네이버 예약 버튼이 화면 아래에 붙어 있어서, 마음이 생긴 순간 바로 누를 수 있어요.</p></div>
+    <div><h3>검색에도 나오게</h3><p>인스타 게시물은 검색이나 ChatGPT 같은 AI가 잘 읽지 못해요. 홈페이지를 만들고 네이버와 구글에 등록까지 해 드려요.</p></div>
+  </div>
+</div></section>
+
+<section class="price" id="price" aria-labelledby="h-price"><div class="w">
+  <h2 id="h-price">얼마예요?</h2>
+  <p class="lead">한 페이지 홈페이지 기준이에요. 매달 내는 비용은 없어요.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>한 페이지 홈페이지</h3>
+      <p class="amt">199,000<small>원</small></p>
+      <p class="deal">완성 후 사례 공개에 동의하시면 149,000원</p>
+      <ul>
+        <li><span>휴대폰 · PC 화면</span><span>포함</span></li>
+        <li><span>메뉴·가격, 전후, 후기, 오시는 길</span><span>포함</span></li>
+        <li><span>카톡 상담 · 네이버 예약 버튼</span><span>포함</span></li>
+        <li><span>네이버 · 구글 검색 등록</span><span>포함</span></li>
+        <li><span>수정</span><span>2회</span></li>
+        <li><span>작업 기간</span><span>자료 받고 5일</span></li>
+        <li><span>내 도메인 연결</span><span>도메인 구입비만 별도</span></li>
+      </ul>
+      <p class="zero"><span>매달 내는 비용</span><b>0원</b></p>
+    </div>
+    <div class="plan alt">
+      <h3>장면형 홈페이지</h3>
+      <p class="amt">490,000<small>원</small></p>
+      <p class="lead" style="font-size:16px;margin-top:12px">유니엘처럼 스크롤하면 샵의 이야기가 장면으로 넘어가는 구성이에요. 한 페이지 구성은 모두 들어가요.</p>
+      <ul>
+        <li><span>첫 화면 모션 연출</span><span>포함</span></li>
+        <li><span>수정</span><span>5회</span></li>
+        <li><span>작업 기간</span><span>자료 받고 7일</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="after">결제는 시작할 때 절반, 완성 후 절반이에요. 오픈 뒤 한 달 동안 오류 수정과 메뉴·가격 같은 간단한 수정은 무료로 해 드려요.</p>
+</div></section>
+
+<section class="steps w" aria-labelledby="h-steps">
+  <h2 id="h-steps">이렇게 진행해요.</h2>
+  <ol class="sl">
+    <li class="free"><h3>샵 이름 보내기</h3><p>카카오톡이나 인스타 DM으로 샵 이름만 알려 주세요.</p></li>
+    <li class="free"><h3>무료 시안 받기</h3><p>플레이스와 인스타를 읽고, 원장님 샵 정보로 첫 화면 시안을 만들어 보내 드려요.</p></li>
+  </ol>
+  <p class="freeline">여기까지 무료</p>
+  <ol class="sl" start="3" style="margin-top:0">
+    <li><h3>결정하고 시작</h3><p>마음에 드시면 제작비 절반을 내고 시작해요. 안 하셔도 괜찮아요.</p></li>
+    <li><h3>제작</h3><p>사진과 문구를 받은 날부터 5일 안에 완성본을 보내 드려요.</p></li>
+    <li><h3>수정하고 오픈</h3><p>폰으로 보시면서 고칠 곳을 알려 주시면 반영하고, 도메인 연결과 검색 등록까지 마쳐요.</p></li>
+  </ol>
+</section>
+
+<section class="faq w" aria-labelledby="h-faq">
+  <h2 id="h-faq">자주 묻는 것</h2>
+  <details><summary>제작비 말고 더 드는 돈이 있나요?</summary><p>없어요. 호스팅은 무료라 매달 내는 비용이 없어요. 나만의 주소(도메인)를 원하시면 도메인 구입비(보통 1년에 2만 원 안팎)만 직접 내시면 돼요.</p></details>
+  <details><summary>시안만 받고 안 해도 되나요?</summary><p>네, 괜찮아요. 시안까지는 비용이 없고, 안 하시겠다고 하면 더 연락드리지 않아요.</p></details>
+  <details><summary>사진이 많지 않아도 만들 수 있나요?</summary><p>네. 인스타와 플레이스에 올리신 사진으로 먼저 구성하고, 부족한 부분은 글과 디자인으로 채워요. 사진이 더 생기면 나중에 바꿔 넣을 수 있어요.</p></details>
+  <details><summary>인스타는 그대로 써도 되나요?</summary><p>네. 인스타는 그대로 운영하시고, 프로필 링크에 홈페이지를 걸어 두시면 돼요. 손님은 인스타에서 분위기를 보고, 홈페이지에서 가격과 예약 방법을 확인해요.</p></details>
+  <details><summary>나중에 가격이나 메뉴를 바꾸고 싶으면요?</summary><p>오픈 후 한 달 동안은 무료로 바꿔 드려요. 그 뒤에도 카톡으로 말씀 주시면 간단한 수정은 저렴하게 해 드려요.</p></details>
+  <details><summary>만든 홈페이지는 제 것인가요?</summary><p>네. 원하시면 홈페이지 파일 전체를 드려요. 다른 곳으로 옮기셔도 돼요.</p></details>
+</section>
+</main>
+
+<section class="end" aria-labelledby="h-end"><div class="w">
+  <h2 id="h-end">샵 이름만 보내 주세요.</h2>
+  <p>원장님 샵 정보로 시안을 먼저 만들어 보내 드릴게요.</p>
+  <div class="acts">
+    <a class="btn pri" href="https://open.kakao.com/o/s31sB30i">카카오톡으로 시안 받기</a>
+    <a class="btn" href="https://ig.me/m/hanjang_gage">인스타로 문의</a>
+  </div>
+  <div class="foot"><span>BM · 1인 뷰티샵 홈페이지</span><a href="https://kmong.com/gig/902941">크몽에서 주문하기</a><a href="https://yusoomin0126-wq.github.io/beauty-motion-demo/uniel/">유니엘 홈페이지</a></div>
+</div></section>
+
+<nav class="bar" id="bar" aria-label="문의"><a href="#price">가격 보기</a><a class="pri" href="https://open.kakao.com/o/s31sB30i">무료 시안 받기</a></nav>
+
+<script>
+const hd=document.getElementById('hd'),bar=document.getElementById('bar'),hero=document.querySelector('.hero');
+const stage=document.getElementById('stage'),bubs=[...document.querySelectorAll('.bub')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  const y=scrollY,h=hero.offsetHeight;
+  hd.classList.toggle('on',y>h-64);bar.classList.toggle('on',y>h*.6);
+  if(still)return;
+  const r=stage.getBoundingClientRect(),ph=stage.querySelector('.phone'),cx=ph.offsetLeft+ph.offsetWidth/2,cy=ph.offsetTop+ph.offsetHeight*.45;
+  const p=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/(r.height*.7)));
+  bubs.forEach((b,i)=>{const e=Math.min(1,Math.max(0,p*1.6-i*.2));
+    const dx=cx-(b.offsetLeft+b.offsetWidth/2),dy=cy-(b.offsetTop+b.offsetHeight/2);
+    b.style.transform=e?`translate(${dx*e*.85}px,${dy*e*.85}px) scale(${1-e*.6})`:'';b.style.opacity=e?String(1-e):'';});
+}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+const scr=document.getElementById('screen'),fr=document.getElementById('live');
+function fit(){fr.style.transform=`scale(${scr.clientWidth/390})`;fr.style.height=(scr.clientHeight/(scr.clientWidth/390))+'px'}
+fit();addEventListener('resize',fit);
+const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){fr.src=fr.dataset.src;fr.onload=()=>scr.querySelector('.ph').remove();io.disconnect()}});io.observe(scr);
+</script>
+</body>
+</html>
