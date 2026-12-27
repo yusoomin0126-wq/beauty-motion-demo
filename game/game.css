@@ -52,3 +52,7 @@ h1 span{color:var(--peel);font-size:1.35em}
 #qr small{display:block;margin-top:16px;font-size:15px;opacity:.75;word-break:keep-all}
 @media (min-width:900px){#qr{display:block}}
 @media (prefers-reduced-motion:reduce){#banner.on{animation-duration:.8s}.btn{transition:none}.cast img{animation:none}}
+:lang(en) h1{font-size:15.5cqw;-webkit-text-stroke-width:2.6cqw}
+:lang(en) h1 span{display:block;font-size:1.12em}
+:lang(en) .big{font-size:7cqw}
+:lang(en) .big strong{font-size:19cqw}

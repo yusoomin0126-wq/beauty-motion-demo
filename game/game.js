@@ -1,3 +1,4 @@
+const EN=document.documentElement.lang==='en',LOC=EN?'en-US':'ko-KR',X=EN?{combo:n=>n+' in a row!',boom:'VITAMIN BURST!',boss:'Cough Cloud King!',ranks:['Captain of the Tangerine Squad','Trusted squad member','Zesty new recruit','Not quite ripe yet'],win:'You held them off for 60 seconds!',lose:'The cold got past the tangerine',next:s=>s>=9000?'The top rank unlocks at 16,000. One more try?':s>=4000?'Trusted rank unlocks at 9,000':'Zesty rank unlocks at 4,000',share:s=>`I scored ${s} in Tangerine Squad. Your turn, 60 seconds!`,copied:'Link copied',title:'Tangerine Squad',on:'Turn sound on',off:'Turn sound off'}:{combo:n=>n+' 연속!',boom:'비타민 폭발!',boss:'대왕 기침구름!',ranks:['동네를 지킨 귤 대장','든든한 귤 특공대원','새콤한 신입 대원','아직 덜 익은 귤'],win:'60초를 다 막아냈어요!',lose:'감기가 귤을 지나갔어요',next:s=>s>=4000?'4,000점 달성! 이 자리에 매장 쿠폰이나 응모 버튼이 들어가요 (예시)':(4000-s).toLocaleString('ko-KR')+'점만 더 모으면 쿠폰이 열려요 (예시)',share:s=>`귤 특공대에서 ${s}점! 너도 60초만 해봐`,copied:'주소를 복사했어요',title:'귤 특공대',on:'소리 켜기',off:'소리 끄기'};
 const $=q=>document.querySelector(q),stage=$('#stage'),W=540;
 const ratio=Math.min(2.16,Math.max(1.6,innerWidth<700?innerHeight/innerWidth:1.78)),H=Math.round(W*ratio);
 stage.style.setProperty('--ar',W/H);
@@ -35,7 +36,7 @@ class Game extends Phaser.Scene{
   for(const g of[this.shots,this.foes,this.spit,this.items])g.getChildren().slice().forEach(o=>g===this.shots||g===this.spit?o.disableBody(true,true):o.destroy());
   Object.assign(this,{live:true,score:0,kills:0,combo:0,maxc:0,comboT:0,lives:3,gauge:0,power:0,safe:0,left:TIME*1000,fireT:0,spawnT:500,wave:0,boss:null,bossDone:false});
   this.goal={x:W/2,y:H*.8};this.hero.setPosition(W/2,H+80).setAlpha(1);stage.dataset.state='play';stage.classList.remove('power');this.hud();Sound.play()}
- hud(){$('#score').textContent=this.score.toLocaleString('ko-KR');$('#gauge i').style.transform=`scaleX(${this.power>0?this.power/POWER:this.gauge/NEED})`;$('#lives').innerHTML=[0,1,2].map(i=>heart(i<this.lives)).join('');$('#combo').textContent=this.combo>2?this.combo+' 연속!':''}
+ hud(){$('#score').textContent=this.score.toLocaleString(LOC);$('#gauge i').style.transform=`scaleX(${this.power>0?this.power/POWER:this.gauge/NEED})`;$('#lives').innerHTML=[0,1,2].map(i=>heart(i<this.lives)).join('');$('#combo').textContent=this.combo>2?X.combo(this.combo):''}
  say(t){const b=$('#banner');b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
  label(x,y,t){const l=this.labels.find(l=>!l.visible);if(!l)return;l.setText(t).setPosition(Phaser.Math.Clamp(x,60,W-60),y).setAlpha(1).setVisible(true);this.tweens.add({targets:l,y:y-54,alpha:0,duration:650,onComplete:()=>l.setVisible(false)})}
  fire(){
@@ -50,13 +51,13 @@ class Game extends Phaser.Scene{
   this.label(f.x,f.y,'+'+Math.round(pt/10)*10);this.burst.explode(f.k==='boss'?60:14,f.x,f.y);this.poof.explode(6,f.x,f.y);Sound.kill(Math.min(this.combo,12));
   if(f.k==='boss'){this.boss=null;if(!calm)this.cameras.main.shake(260,.012);for(let i=-1;i<2;i++)this.drop(f.x+i*60,f.y)}else if(Math.random()<(f.k==='cough'?.9:.3))this.drop(f.x,f.y);f.destroy();this.hud()}
  drop(x,y){const i=this.items.create(x,y,'slice');this.fit(i,62,.5);i.setVelocity(Phaser.Math.Between(-40,40),150).setAngularVelocity(70)}
- take(i){i.destroy();this.score+=50;Sound.item();this.burst.explode(8,this.hero.x,this.hero.y-20);if(this.power<=0&&++this.gauge>=NEED){this.gauge=0;this.power=POWER;stage.classList.add('power');this.glow.setVisible(true);this.say('비타민 폭발!');Sound.power()}this.hud()}
+ take(i){i.destroy();this.score+=50;Sound.item();this.burst.explode(8,this.hero.x,this.hero.y-20);if(this.power<=0&&++this.gauge>=NEED){this.gauge=0;this.power=POWER;stage.classList.add('power');this.glow.setVisible(true);this.say(X.boom);Sound.power()}this.hud()}
  touch(f){if(this.power>0){f.k==='boss'?0:this.kill(f);return}if(f.k!=='boss'&&this.safe<=0){this.poof.explode(6,f.x,f.y);f.destroy()}this.hurt()}
  hurt(){if(this.safe>0||this.power>0||!this.live)return;this.lives--;this.combo=0;this.safe=1600;Sound.hurt();if(!calm)this.cameras.main.shake(180,.01);stage.classList.add('hurt');setTimeout(()=>stage.classList.remove('hurt'),120);this.hud();if(this.lives<=0)this.over(false)}
  over(done){if(!this.live)return;this.live=false;this.power=0;this.glow.setVisible(false);stage.classList.remove('power');Sound.stop();Sound.end();this.foes.getChildren().slice().forEach(f=>{this.poof.explode(4,f.x,f.y);f.destroy()});this.spit.getChildren().forEach(s=>s.disableBody(true,true));
-  const nb=this.score>best();if(nb)saveBest(this.score);const r=[[16000,'동네를 지킨 귤 대장'],[9000,'든든한 귤 특공대원'],[4000,'새콤한 신입 대원'],[0,'아직 덜 익은 귤']].find(x=>this.score>=x[0])[1];
-  $('#why').textContent=done?'60초를 다 막아냈어요!':'감기가 귤을 지나갔어요';$('#final').textContent=this.score.toLocaleString('ko-KR');$('#rank').textContent=r;$('#kills').textContent=this.kills;$('#maxc').textContent=this.maxc;$('#best').textContent=Math.max(best(),this.score).toLocaleString('ko-KR');
-  $('#coupon').textContent=this.score>=4000?'4,000점 달성! 이 자리에 매장 쿠폰이나 응모 버튼이 들어가요 (예시)':`${(4000-this.score).toLocaleString('ko-KR')}점만 더 모으면 쿠폰이 열려요 (예시)`;
+  const nb=this.score>best();if(nb)saveBest(this.score);const r=X.ranks[[16000,9000,4000,0].findIndex(v=>this.score>=v)];
+  $('#why').textContent=done?X.win:X.lose;$('#final').textContent=this.score.toLocaleString(LOC);$('#rank').textContent=r;$('#kills').textContent=this.kills;$('#maxc').textContent=this.maxc;$('#best').textContent=Math.max(best(),this.score).toLocaleString(LOC);
+  $('#coupon').textContent=X.next(this.score);
   this.time.delayedCall(done?700:500,()=>{stage.dataset.state='over';$('#again').focus({preventScroll:true})})}
  update(t,ms){
   const real=Math.min(ms,400);ms=Math.min(ms,50);const h=this.hero,k=this.keys,sp=ms*.62;
@@ -71,7 +72,7 @@ class Game extends Phaser.Scene{
   if(this.power>0){this.power-=ms;$('#gauge i').style.transform=`scaleX(${Math.max(0,this.power/POWER)})`;if(this.power<=0){stage.classList.remove('power');this.glow.setVisible(false);this.safe=700}}
   if((this.fireT-=ms)<=0){this.fire();this.fireT=this.power>0?150:190}
   const age=TIME-this.left/1000;
-  if(!this.bossDone&&age>38){this.bossDone=true;this.boss=this.spawn('boss',W/2);this.say('대왕 기침구름!');Sound.boss()}
+  if(!this.bossDone&&age>38){this.bossDone=true;this.boss=this.spawn('boss',W/2);this.say(X.boss);Sound.boss()}
   if((this.spawnT-=ms)<=0){this.spawnT=Phaser.Math.Linear(880,400,Math.min(1,age/50))*(this.boss?1.7:1);const n=this.wave++;
    if(n%9===8){const x=Phaser.Math.Between(90,W-90);[-1,0,1].forEach(i=>this.spawn('slime',Phaser.Math.Clamp(x+i*78,46,W-46)))}else this.spawn(age>14&&n%7===5?'cough':age>5&&Math.random()<.42?'fever':'slime')}
   for(const f of this.foes.getChildren().slice()){f.t+=ms/1000;const w=1+Math.sin(f.t*6)*.045;f.setScale(f.base*w,f.base*(2-w));
@@ -85,6 +86,6 @@ class Game extends Phaser.Scene{
 new Phaser.Game({type:Phaser.AUTO,parent:'canvas',width:W,height:H,backgroundColor:'#0f1a40',physics:{default:'arcade'},scale:{mode:Phaser.Scale.FIT},audio:{noAudio:true},banner:false,scene:Game});
 const start=()=>{Sound.on();window.game?.begin()};
 $('#play').onclick=start;$('#again').onclick=start;
-$('#share').onclick=async()=>{const d={title:'귤 특공대',text:`귤 특공대에서 ${$('#final').textContent}점! 너도 60초만 해봐`,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);$('#share').textContent='주소를 복사했어요'}}catch{}};
-$('#mute').onclick=e=>{const b=e.currentTarget,v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?'소리 켜기':'소리 끄기');Sound.mute(v)};
+$('#share').onclick=async()=>{const d={title:X.title,text:X.share($('#final').textContent),url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+' '+d.url);$('#share').textContent=X.copied}}catch{}};
+$('#mute').onclick=e=>{const b=e.currentTarget,v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',v?X.on:X.off);Sound.mute(v)};
 document.addEventListener('visibilitychange',()=>{const g=window.game;if(!g)return;document.hidden?g.scene.pause():g.scene.resume();Sound.pause(document.hidden)});

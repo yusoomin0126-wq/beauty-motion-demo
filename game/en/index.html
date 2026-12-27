@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tangerine Squad · a 60-second arcade game</title>
+<meta name="description" content="Drag a tangerine, dodge the cold trio and set off a vitamin burst. Runs in the browser, nothing to install.">
+<meta name="theme-color" content="#0f1a40">
+<meta property="og:title" content="Tangerine Squad · a 60-second arcade game">
+<meta property="og:description" content="Drag a tangerine, dodge the cold trio and set off a vitamin burst. Runs in the browser.">
+<meta property="og:image" content="https://yusoomin0126-wq.github.io/beauty-motion-demo/game/og.jpg">
+<link rel="icon" href="img/hero.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="stage" data-state="title">
+  <div id="canvas" aria-hidden="true"></div>
+
+  <div id="hud" aria-hidden="true">
+    <div class="row"><b id="score">0</b><span id="time">60</span><span id="lives"></span></div>
+    <div id="gauge"><i></i><em>VITAMIN</em></div>
+    <p id="combo"></p>
+  </div>
+  <p id="banner" aria-hidden="true"></p>
+
+  <section id="title" class="panel">
+    <div class="cast" aria-hidden="true"><img src="img/cough.webp" alt=""><img src="img/slime.webp" alt=""><img src="img/fever.webp" alt=""><img src="img/hero.webp" alt=""></div>
+    <h1><span>Tangerine</span> Squad</h1>
+    <p class="lead">The cold trio is coming to town.<br>Hold them off for 60 seconds!</p>
+    <ul class="how">
+      <li><img src="img/hero.webp" alt=""><span>Drag or use the arrow keys to move. You shoot automatically.</span></li>
+      <li><img src="img/slice.webp" alt=""><span>Collect 5 slices for a <b>vitamin burst</b></span></li>
+    </ul>
+    <button id="play" class="btn">Play</button>
+  </section>
+
+  <section id="result" class="panel" aria-live="polite">
+    <p id="why"></p>
+    <p class="big"><strong id="final">0</strong> pts</p>
+    <p id="rank"></p>
+    <dl><div><dt>Colds stopped</dt><dd id="kills">0</dd></div><div><dt>Best streak</dt><dd id="maxc">0</dd></div><div><dt>Your best</dt><dd id="best">0</dd></div></dl>
+    <p id="coupon"></p>
+    <button id="again" class="btn">Play again</button>
+    <button id="share" class="btn ghost">Share my score</button>
+  </section>
+
+  <button id="mute" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</main>
+<aside id="qr"><img src="qr.svg" alt="QR code for this game" width="168" height="168"><p>Scan to play on your phone.<br>Nothing to install.</p><small>A small web game by BM Studio.</small></aside>
+<noscript>Please turn on JavaScript to play.</noscript>
+<script src="phaser.min.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
