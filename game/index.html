@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>귤 특공대 · 60초 웹게임 데모</title>
+<meta name="description" content="설치 없이 휴대폰 브라우저에서 바로 하는 60초 슈팅 게임 데모. 귤을 움직여 감기 삼총사를 막아 주세요.">
+<meta name="theme-color" content="#0f1a40">
+<meta property="og:title" content="귤 특공대 · 60초 웹게임 데모">
+<meta property="og:description" content="설치 없이 바로 하는 60초 슈팅 게임. 귤을 움직여 감기 삼총사를 막아 주세요.">
+<meta property="og:image" content="https://yusoomin0126-wq.github.io/beauty-motion-demo/game/og.jpg">
+<link rel="icon" href="img/hero.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main id="stage" data-state="title">
+  <div id="canvas" aria-hidden="true"></div>
+
+  <div id="hud" aria-hidden="true">
+    <div class="row"><b id="score">0</b><span id="time">60</span><span id="lives"></span></div>
+    <div id="gauge"><i></i><em>비타민</em></div>
+    <p id="combo"></p>
+  </div>
+  <p id="banner" aria-hidden="true"></p>
+
+  <section id="title" class="panel">
+    <div class="cast" aria-hidden="true"><img src="img/cough.webp" alt=""><img src="img/slime.webp" alt=""><img src="img/fever.webp" alt=""><img src="img/hero.webp" alt=""></div>
+    <h1><span>귤</span> 특공대</h1>
+    <p class="lead">감기 삼총사가 동네로 내려와요.<br>60초만 막아 주세요!</p>
+    <ul class="how">
+      <li><img src="img/hero.webp" alt=""><span>화면을 밀면 귤이 움직이고, 공격은 자동이에요</span></li>
+      <li><img src="img/slice.webp" alt=""><span>귤 조각 5개를 모으면 <b>비타민 폭발</b></span></li>
+    </ul>
+    <button id="play" class="btn">시작하기</button>
+  </section>
+
+  <section id="result" class="panel" aria-live="polite">
+    <p id="why"></p>
+    <p class="big"><strong id="final">0</strong>점</p>
+    <p id="rank"></p>
+    <dl><div><dt>잡은 감기</dt><dd id="kills">0</dd></div><div><dt>최고 연속</dt><dd id="maxc">0</dd></div><div><dt>내 최고 점수</dt><dd id="best">0</dd></div></dl>
+    <p id="coupon"></p>
+    <button id="again" class="btn">다시 하기</button>
+    <button id="share" class="btn ghost">점수 자랑하기</button>
+  </section>
+
+  <button id="mute" aria-pressed="false" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</main>
+<aside id="qr"><img src="qr.svg" alt="이 게임 주소로 가는 QR코드" width="168" height="168"><p>휴대폰 카메라로 찍으면<br>설치 없이 바로 시작돼요</p><small>BM스튜디오가 만든 웹게임 데모입니다. 쿠폰은 예시예요.</small></aside>
+<noscript>자바스크립트를 켜야 게임을 할 수 있어요.</noscript>
+<script src="phaser.min.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
